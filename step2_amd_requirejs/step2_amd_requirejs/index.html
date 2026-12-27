@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — AMD + RequireJS (2011–2014)</title>
+<!--
+  AMD (Asynchronous Module Definition) risolve il problema dell'ordine
+  degli script tag. RequireJS carica i moduli in modo asincrono e
+  risolve automaticamente il grafo delle dipendenze dichiarate.
+
+  L'unico script tag nella pagina è questo. RequireJS legge data-main,
+  carica js/main.js, e da lì risolve tutto il resto.
+  L'ordine di caricamento non è più responsabilità dell'HTML.
+-->
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.7/require.min.js"
+        data-main="js/main"></script>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <div class="epoch">Refactoring #2 &nbsp;—&nbsp; AMD + RequireJS &nbsp;·&nbsp; 2011–2014</div>
+</header>
+
+<div id="drum-machine">
+  <div id="controls">
+    <div id="controls-left">
+      <button id="mute-btn" title="Toggle mute">&#128266;</button>
+      <button id="play-btn">&#9654; Play</button>
+      <span class="ctrl-label">BPM</span>
+      <input type="range" id="bpm-range" min="60" max="200" step="1" value="120">
+      <span id="bpm-val">120</span>
+    </div>
+    <span id="step-display">step —</span>
+  </div>
+  <div id="tunes"></div>
+  <div id="bar"></div>
+  <div id="osc-wrap">
+    <span class="osc-label">Oscilloscope</span>
+    <canvas id="oscilloscope"></canvas>
+  </div>
+  <div id="status">
+    <span><span class="status-led" id="audio-led"></span>Web Audio API</span>
+    <span id="status-msg">Click play to start</span>
+    <span>AMD · RequireJS · No framework</span>
+  </div>
+</div>
+
+<div id="info-panel">
+  <div class="info-title">Architettura — AMD + RequireJS (2011–2014)</div>
+  Ogni modulo dichiara le proprie dipendenze con <code>define(['dep1','dep2'], function(d1, d2){...})</code>.
+  RequireJS risolve il grafo, carica i file nell'ordine corretto e inietta i moduli come argomenti.
+  Non esiste più un ordine obbligatorio di script tag nell'HTML.
+  Il file <code>js/main.js</code> è l'unico entry point dichiarato;
+  da lì RequireJS costruisce il grafo completo autonomamente.
+</div>
+
+</body>
+</html>

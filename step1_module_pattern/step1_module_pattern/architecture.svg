@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" viewBox="0 0 860 480" role="img">
+<title>Step 1 — Module Pattern (2010-2013): architettura a namespace</title>
+<desc>Diagramma dell'architettura Module Pattern con IIFE e Revealing Module. Quattro moduli sotto il namespace DrumMachine: Config, Model, Audio, UI. Le dipendenze sono esplicite nel codice ma implicite nell'ordine degli script tag.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text { font-family: system-ui, sans-serif; }
+    .sm  { font-size: 11px; fill: #666; }
+    .sc  { font-size: 10px; fill: #888; letter-spacing: 0.08em; }
+    .ti  { font-size: 13px; font-weight: 600; }
+    .su  { font-size: 11px; }
+    .red { font-size: 11px; fill: #A32D2D; }
+    .code { font-family: monospace; font-size: 10px; }
+  </style>
+</defs>
+
+<!-- Namespace container -->
+<rect x="20" y="20" width="820" height="300" rx="12" fill="none" stroke="#7F77DD" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="430" y="14" text-anchor="middle" class="sc" fill="#7F77DD">window.DrumMachine — namespace globale unico (IIFE)</text>
+
+<!-- Config module -->
+<rect x="44" y="44" width="180" height="120" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="134" y="66" text-anchor="middle" dominant-baseline="central" class="ti" fill="#3C3489">Config</text>
+<text x="134" y="84" text-anchor="middle" dominant-baseline="central" class="su" fill="#534AB7">config.js</text>
+<line x1="50" y1="94" x2="218" y2="94" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="60" y="110" class="su" fill="#534AB7">STEP_COUNT = 16</text>
+<text x="60" y="126" class="su" fill="#534AB7">INSTRUMENT_NAMES[]</text>
+<text x="60" y="142" class="su" fill="#534AB7">SOUND_TYPES[]</text>
+<text x="134" y="158" text-anchor="middle" class="sc" fill="#7F77DD">solo lettura</text>
+
+<!-- Model module -->
+<rect x="244" y="44" width="190" height="190" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="339" y="66" text-anchor="middle" dominant-baseline="central" class="ti" fill="#3C3489">Model</text>
+<text x="339" y="84" text-anchor="middle" dominant-baseline="central" class="su" fill="#534AB7">model.js</text>
+<line x1="250" y1="94" x2="428" y2="94" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="254" y="110" class="su" fill="#534AB7">getSteps()  getActiveIndex()</text>
+<text x="254" y="126" class="su" fill="#534AB7">toggleStep(i)  advanceClock()</text>
+<text x="254" y="142" class="su" fill="#534AB7">toggleMute()  setBpm(v)</text>
+<text x="254" y="158" class="su" fill="#534AB7">cycleSoundType(i) — NUOVO</text>
+<text x="254" y="174" class="su" fill="#534AB7">getSoundType(i) — NUOVO</text>
+<line x1="250" y1="184" x2="428" y2="184" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="254" y="198" class="code" fill="#888">// Stato privato per closure:</text>
+<text x="254" y="212" class="code" fill="#888">var _steps, _soundTypes</text>
+<text x="254" y="226" class="code" fill="#888">// non accessibile da fuori</text>
+
+<!-- Audio module -->
+<rect x="454" y="44" width="190" height="190" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="549" y="66" text-anchor="middle" dominant-baseline="central" class="ti" fill="#3C3489">Audio</text>
+<text x="549" y="84" text-anchor="middle" dominant-baseline="central" class="su" fill="#534AB7">audio.js</text>
+<line x1="460" y1="94" x2="638" y2="94" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="464" y="110" class="su" fill="#534AB7">trigger(soundType) — API pubblica</text>
+<text x="464" y="126" class="su" fill="#534AB7">isReady()  getAnalyserData()</text>
+<line x1="460" y1="136" x2="638" y2="136" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="464" y="152" class="code" fill="#888">// Privati per closure:</text>
+<text x="464" y="168" class="code" fill="#888">_kick() _snare() _hat()</text>
+<text x="464" y="184" class="code" fill="#888">_clap() _tom() _perc()</text>
+<text x="464" y="200" class="code" fill="#888">var _ctx, _analyser</text>
+<text x="464" y="216" class="code" fill="#888">// AudioContext nascosto</text>
+
+<!-- UI module -->
+<rect x="664" y="44" width="160" height="260" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="744" y="66" text-anchor="middle" dominant-baseline="central" class="ti" fill="#3C3489">UI</text>
+<text x="744" y="84" text-anchor="middle" dominant-baseline="central" class="su" fill="#534AB7">ui.js</text>
+<line x1="670" y1="94" x2="818" y2="94" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="674" y="110" class="su" fill="#534AB7">init() — API pubblica</text>
+<line x1="670" y1="120" x2="818" y2="120" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="674" y="136" class="code" fill="#888">// Privati:</text>
+<text x="674" y="152" class="code" fill="#888">_buildTunes()</text>
+<text x="674" y="168" class="code" fill="#888">_buildSteps()</text>
+<text x="674" y="184" class="code" fill="#888">_render()</text>
+<text x="674" y="200" class="code" fill="#888">_clock()</text>
+<text x="674" y="216" class="code" fill="#888">_attachEvents()</text>
+<text x="674" y="232" class="code" fill="#888">_drawOscilloscope()</text>
+<line x1="670" y1="242" x2="818" y2="242" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="674" y="258" class="code" fill="#888">// Dipende da:</text>
+<text x="674" y="272" class="code" fill="#888">Config · Model · Audio</text>
+<text x="674" y="288" class="code" fill="#888">// via namespace</text>
+
+<!-- Dependency arrows (UI reads Model, Audio, Config) -->
+<line x1="664" y1="152" x2="646" y2="152" stroke="#7F77DD" stroke-width="0.8" marker-end="url(#ap)"/>
+<text x="655" y="146" text-anchor="middle" class="sm">usa</text>
+
+<line x1="664" y1="168" x2="434" y2="168" stroke="#7F77DD" stroke-width="0.8" marker-end="url(#ap)"/>
+<text x="549" y="162" text-anchor="middle" class="sm">usa</text>
+
+<line x1="664" y1="184" x2="224" y2="184" stroke="#7F77DD" stroke-width="0.8" marker-end="url(#ap)"/>
+
+<!-- Entry point -->
+<rect x="44" y="330" width="820" height="40" rx="6" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="430" y="346" text-anchor="middle" class="su" fill="#2C2C2A">Entry point: DOMContentLoaded → DrumMachine.UI.init()</text>
+<text x="430" y="362" text-anchor="middle" class="code" fill="#888">// Ordine script OBBLIGATORIO: config.js → model.js → audio.js → ui.js</text>
+
+<!-- Cosa migliora vs vanilla -->
+<rect x="44" y="384" width="395" height="56" rx="6" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="50" y="400" class="su" fill="#085041">Miglioramento rispetto a vanilla flat:</text>
+<text x="50" y="416" class="code" fill="#085041">Scope privato per closure — no variabili globali sparse</text>
+<text x="50" y="432" class="code" fill="#085041">API semantica — il tipo di suono e separato dal gruppo cromatico</text>
+
+<!-- Limiti -->
+<rect x="459" y="384" width="405" height="56" rx="6" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="5 3"/>
+<text x="465" y="400" class="red">Limiti verso la tappa successiva:</text>
+<text x="465" y="416" class="red">Dipendenze implicite nell'ordine degli script tag</text>
+<text x="465" y="432" class="red">render() ancora O(n) — nessun aggiornamento fine-grained</text>
+
+</svg>

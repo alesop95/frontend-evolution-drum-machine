@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" viewBox="0 0 860 620" role="img">
+<title>Step 0 — Vanilla: architettura a tre layer</title>
+<desc>Diagramma strutturale dell'architettura vanilla flat: layer HTML (struttura), CSS (presentazione), JavaScript con pattern MVC interno (Model, View, Controller), DOM come proiezione, Web Audio API come grafo parallelo.</desc>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text { font-family: system-ui, sans-serif; }
+    .label-sm { font-size: 11px; fill: #888; }
+    .label-section { font-size: 11px; fill: #666; letter-spacing: 0.08em; }
+    .node-title { font-size: 13px; font-weight: 600; }
+    .node-sub { font-size: 11px; }
+    .limit-text { font-size: 11px; fill: #A32D2D; }
+  </style>
+</defs>
+
+<!-- ── Sfondo sezioni ─────────────────────────────────────────────── -->
+<!-- Layer HTML -->
+<rect x="20" y="20" width="820" height="80" rx="8" fill="#E6F1FB" stroke="#3B8BD4" stroke-width="0.5" opacity="0.6"/>
+<text x="30" y="38" class="label-section" fill="#185FA5">LAYER 1 — HTML (struttura)</text>
+
+<!-- Layer CSS -->
+<rect x="20" y="116" width="820" height="80" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5" opacity="0.6"/>
+<text x="30" y="134" class="label-section" fill="#0F6E56">LAYER 2 — CSS (presentazione)</text>
+
+<!-- Layer JS -->
+<rect x="20" y="212" width="820" height="200" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5" opacity="0.5"/>
+<text x="30" y="230" class="label-section" fill="#3C3489">LAYER 3 — JavaScript (comportamento) — pattern MVC</text>
+
+<!-- ── HTML nodes ──────────────────────────────────────────────────── -->
+<rect x="40" y="44" width="160" height="44" rx="6" fill="#B5D4F4" stroke="#378ADD" stroke-width="0.5"/>
+<text x="120" y="62" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#0C447C">#drum-machine</text>
+<text x="120" y="78" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#185FA5">contenitore esterno</text>
+
+<rect x="224" y="44" width="160" height="44" rx="6" fill="#B5D4F4" stroke="#378ADD" stroke-width="0.5"/>
+<text x="304" y="62" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#0C447C">#tunes</text>
+<text x="304" y="78" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#185FA5">16 canali .tune</text>
+
+<rect x="408" y="44" width="160" height="44" rx="6" fill="#B5D4F4" stroke="#378ADD" stroke-width="0.5"/>
+<text x="488" y="62" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#0C447C">#bar</text>
+<text x="488" y="78" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#185FA5">16 .step + .dot</text>
+
+<rect x="592" y="44" width="200" height="44" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="692" y="62" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#444441">step-number="N"</text>
+<text x="692" y="78" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#5F5E5A">attributo custom per JS</text>
+
+<!-- ── CSS nodes ──────────────────────────────────────────────────── -->
+<rect x="40" y="140" width="140" height="44" rx="6" fill="#9FE1CB" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="110" y="158" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#085041">specificità</text>
+<text x="110" y="174" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0F6E56">tag · classe · ID</text>
+
+<rect x="200" y="140" width="140" height="44" rx="6" fill="#9FE1CB" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="270" y="158" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#085041">layout</text>
+<text x="270" y="174" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0F6E56">flex · position</text>
+
+<rect x="360" y="140" width="170" height="44" rx="6" fill="#9FE1CB" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="445" y="158" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#085041">classi di stato</text>
+<text x="445" y="174" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0F6E56">.active-step · .clicked</text>
+
+<rect x="550" y="140" width="160" height="44" rx="6" fill="#9FE1CB" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="630" y="158" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#085041">transition</text>
+<text x="630" y="174" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0F6E56">filter · background</text>
+
+<!-- ── MVC colonne headers ─────────────────────────────────────────── -->
+<text x="130" y="248" text-anchor="middle" class="label-section" fill="#3C3489">Model</text>
+<text x="430" y="248" text-anchor="middle" class="label-section" fill="#3C3489">View</text>
+<text x="710" y="248" text-anchor="middle" class="label-section" fill="#3C3489">Controller</text>
+<line x1="290" y1="240" x2="290" y2="400" stroke="#7F77DD" stroke-width="0.3" opacity="0.4"/>
+<line x1="570" y1="240" x2="570" y2="400" stroke="#7F77DD" stroke-width="0.3" opacity="0.4"/>
+
+<!-- Model -->
+<rect x="40" y="256" width="240" height="44" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="160" y="274" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#26215C">selectedSteps[]</text>
+<text x="160" y="290" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#3C3489">Array(16).fill(false)</text>
+
+<rect x="40" y="316" width="240" height="44" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="160" y="334" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#26215C">activeStepIndex · mute</text>
+<text x="160" y="350" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#3C3489">stato globale flat</text>
+
+<!-- View -->
+<rect x="310" y="256" width="240" height="44" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="430" y="274" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#04342C">render()</text>
+<text x="430" y="290" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#085041">legge Model, scrive DOM</text>
+
+<rect x="310" y="316" width="240" height="44" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="430" y="334" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#04342C">renderDot · renderStep</text>
+<text x="430" y="350" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#085041">classList.toggle(classe, bool)</text>
+
+<!-- Controller -->
+<rect x="590" y="256" width="230" height="44" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="705" y="274" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#4A1B0C">clock()</text>
+<text x="705" y="290" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#712B13">setInterval 500ms</text>
+
+<rect x="590" y="316" width="230" height="44" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="705" y="334" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#4A1B0C">clickOnStep · iconClick</text>
+<text x="705" y="350" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#712B13">onclick + getAttribute</text>
+
+<!-- MVC arrows -->
+<line x1="280" y1="278" x2="308" y2="278" stroke="#7F77DD" stroke-width="1" marker-end="url(#arr-purple)"/>
+<text x="294" y="272" text-anchor="middle" class="label-sm">legge</text>
+
+<line x1="820" y1="278" x2="572" y2="278" stroke="#D85A30" stroke-width="1" marker-end="url(#arr-coral)"/>
+<text x="696" y="272" text-anchor="middle" class="label-sm" fill="#993C1D">chiama</text>
+
+<path d="M 590 338 L 560 338 L 560 400 L 160 400 L 160 362" fill="none" stroke="#D85A30" stroke-width="1" marker-end="url(#arr-coral)"/>
+<text x="360" y="413" text-anchor="middle" class="label-sm" fill="#993C1D">modifica Model</text>
+
+<line x1="430" y1="362" x2="430" y2="426" stroke="#1D9E75" stroke-width="1" marker-end="url(#arr-teal)"/>
+
+<!-- ── DOM row ─────────────────────────────────────────────────────── -->
+<text x="430" y="444" text-anchor="middle" class="label-section" fill="#555">DOM — proiezione del Model (mai fonte di verita)</text>
+
+<rect x="40" y="452" width="220" height="40" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="150" y="468" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#2C2C2A">.step.active-step</text>
+<text x="150" y="482" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#5F5E5A">playhead highlight</text>
+
+<rect x="280" y="452" width="220" height="40" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="390" y="468" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#2C2C2A">.dot.clicked</text>
+<text x="390" y="482" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#5F5E5A">step attivato</text>
+
+<rect x="520" y="452" width="220" height="40" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="630" y="468" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#2C2C2A">#icon — muted-icon</text>
+<text x="630" y="482" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#5F5E5A">riflette mute del Model</text>
+
+<!-- onclick event back -->
+<path d="M 820 472 L 840 472 L 840 338 L 822 338" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<text x="841" y="410" text-anchor="start" class="label-sm">onclick</text>
+
+<!-- ── Audio row ───────────────────────────────────────────────────── -->
+<text x="430" y="520" text-anchor="middle" class="label-section" fill="#555">Web Audio API — grafo audio parallelo al DOM</text>
+
+<rect x="40" y="528" width="150" height="40" rx="6" fill="#85B7EB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="115" y="544" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#042C53">AudioContext</text>
+<text x="115" y="558" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0C447C">motore audio</text>
+
+<line x1="190" y1="548" x2="210" y2="548" stroke="#378ADD" stroke-width="1" marker-end="url(#arr-blue)"/>
+
+<rect x="210" y="528" width="150" height="40" rx="6" fill="#85B7EB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="285" y="544" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#042C53">OscillatorNode</text>
+<text x="285" y="558" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0C447C">sorgente</text>
+
+<line x1="360" y1="548" x2="380" y2="548" stroke="#378ADD" stroke-width="1" marker-end="url(#arr-blue)"/>
+
+<rect x="380" y="528" width="130" height="40" rx="6" fill="#85B7EB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="445" y="544" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#042C53">GainNode</text>
+<text x="445" y="558" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0C447C">envelope</text>
+
+<line x1="510" y1="548" x2="530" y2="548" stroke="#378ADD" stroke-width="1" marker-end="url(#arr-blue)"/>
+
+<rect x="530" y="528" width="140" height="40" rx="6" fill="#85B7EB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="600" y="544" text-anchor="middle" dominant-baseline="central" class="node-title" fill="#042C53">destination</text>
+<text x="600" y="558" text-anchor="middle" dominant-baseline="central" class="node-sub" fill="#0C447C">uscita speakers</text>
+
+<!-- Controller to Audio dashed -->
+<path d="M 705 362 L 705 490 L 600 490 L 600 526" fill="none" stroke="#378ADD" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+
+<!-- ── Limite ───────────────────────────────────────────────────────── -->
+<rect x="20" y="580" width="820" height="30" rx="6" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="5 3"/>
+<text x="430" y="591" text-anchor="middle" class="limit-text">Limite: render() riscansiona tutto il DOM ad ogni tick — O(n). Variabili di stato globali. Nessun isolamento di scope.</text>
+<text x="430" y="605" text-anchor="middle" class="limit-text">Soluzione storica: Module Pattern (2010) isola lo scope. Virtual DOM (React 2013) risolve l'O(n).</text>
+
+</svg>

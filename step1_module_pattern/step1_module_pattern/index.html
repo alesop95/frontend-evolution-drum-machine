@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — Module Pattern (2010–2013)</title>
+
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  DRUM MACHINE — REFACTORING #1: MODULE PATTERN + IIFE                      ║
+║  Epoca: 2010–2013                                                           ║
+║                                                                             ║
+║  Perché si scriveva così:                                                   ║
+║  ─ Non esistevano bundle tool (Webpack nasce nel 2012, si diffonde 2014+)  ║
+║  ─ Non esistevano ES6 modules (standard 2015, supporto browser 2017+)      ║
+║  ─ jQuery era la norma per DOM e Ajax ma si evitava per logica applicativa  ║
+║  ─ Il namespace globale era il problema principale da risolvere             ║
+║  ─ YUI (Yahoo) e Dojo avevano popolarizzato il module pattern nel 2007-09   ║
+║                                                                             ║
+║  Cosa cambia rispetto alla versione vanilla flat:                           ║
+║  1. IIFE (Immediately Invoked Function Expression) isola ogni modulo        ║
+║     in un proprio scope: le variabili non inquinano window                  ║
+║  2. Revealing Module Pattern: ogni modulo espone solo una API pubblica      ║
+║     tramite return {}; tutto il resto è privato per closure                 ║
+║  3. Namespace unico (DrumMachine.*): convenzione per evitare conflitti      ║
+║     in pagine con più librerie (jQuery, Prototype, Mootools coesistevano)   ║
+║  4. Separazione in file logici qui simulata con commenti di sezione         ║
+║     (in produzione: concatenazione manuale o Grunt/Makefile)                ║
+║  5. Configurazione esternalizzata in un oggetto CONFIG separato             ║
+║                                                                             ║
+║  Limiti che il passaggio successivo risolve:                                ║
+║  ─ Dipendenze tra moduli gestite a mano: l'ordine dei <script src="script.js"></script>
+</body>
+</html>

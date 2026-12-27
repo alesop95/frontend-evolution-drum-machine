@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Evolution — Corso navigabile sull'architettura frontend</title>
+<style>
+:root {
+  --bg:#0d1117; --bg-panel:#161b22; --bg-elevated:#1c2128; --bg-code:#0a0e14;
+  --border:#30363d; --border-soft:#21262d;
+  --text:#e6edf3; --text-muted:#8b949e; --text-faint:#6e7681;
+  --era-0:#6e7681; --era-1:#7eb8f7; --era-2:#f0a050; --era-3:#60c8a0;
+  --era-4:#a080f0; --era-5:#61dafb; --era-6:#ff8080; --era-7:#70e0b0; --era-8:#79c0ff;
+  --accent:#61dafb; --accent-warm:#f0a050; --danger:#f85149; --success:#3fb950;
+  --font-display:'Georgia','Times New Roman',serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --font-mono:'SF Mono','Consolas','Monaco','Courier New',monospace;
+  --sidebar-w:300px; --maxw:880px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition:none!important;}}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--bg-panel);border-right:1px solid var(--border);overflow-y:auto;padding:28px 0 40px;z-index:100;}
+.sidebar-header{padding:0 26px 22px;border-bottom:1px solid var(--border-soft);margin-bottom:8px;}
+.sidebar-title{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:-0.01em;color:var(--text);line-height:1.15;}
+.sidebar-title .accent{color:var(--accent);}
+.sidebar-sub{font-size:0.72rem;color:var(--text-faint);margin-top:8px;letter-spacing:0.04em;text-transform:uppercase;}
+.timeline-nav{list-style:none;padding:12px 0;position:relative;}
+.timeline-nav::before{content:'';position:absolute;left:41px;top:26px;bottom:26px;width:2px;background:linear-gradient(to bottom,var(--era-0),var(--era-1),var(--era-2),var(--era-3),var(--era-4),var(--era-5),var(--era-6),var(--era-7),var(--era-8));opacity:0.35;}
+.nav-item{position:relative;}
+.nav-link{display:flex;align-items:flex-start;gap:14px;padding:9px 26px;text-decoration:none;color:var(--text-muted);transition:background 0.15s,color 0.15s;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:var(--font-body);}
+.nav-link:hover{background:var(--bg-elevated);color:var(--text);}
+.nav-link.active{background:var(--bg-elevated);color:var(--text);}
+.nav-dot{flex-shrink:0;width:16px;height:16px;border-radius:50%;border:2px solid var(--dot-color,var(--text-faint));background:var(--bg-panel);margin-top:3px;z-index:1;transition:background 0.15s,box-shadow 0.15s;}
+.nav-link:hover .nav-dot,.nav-link.active .nav-dot{background:var(--dot-color);box-shadow:0 0 8px var(--dot-color);}
+.nav-text{flex:1;min-width:0;}
+.nav-step-label{font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-faint);display:block;}
+.nav-step-name{font-size:0.9rem;font-weight:500;display:block;line-height:1.25;margin-top:1px;}
+.nav-step-era{font-size:0.7rem;color:var(--text-faint);font-family:var(--font-mono);}
+.nav-link.special .nav-dot{border-style:dashed;border-color:var(--text-faint);}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;}
+.content{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+.menu-toggle{display:none;position:fixed;top:16px;right:16px;z-index:200;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 14px;font-size:1.1rem;cursor:pointer;}
+
+.hero{padding:90px 0 70px;border-bottom:1px solid var(--border-soft);}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:var(--font-display);font-size:3.4rem;font-weight:700;line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px;}
+.hero h1 .line2{color:var(--accent);display:block;}
+.hero-lead{font-size:1.18rem;color:var(--text-muted);max-width:620px;line-height:1.6;}
+.hero-meta{display:flex;gap:32px;margin-top:44px;flex-wrap:wrap;}
+.hero-stat{display:flex;flex-direction:column;}
+.hero-stat .num{font-family:var(--font-mono);font-size:1.9rem;font-weight:600;color:var(--text);line-height:1;}
+.hero-stat .lbl{font-size:0.78rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-top:8px;}
+
+.step-section{padding:72px 0;border-bottom:1px solid var(--border-soft);}
+.step-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px;}
+.step-num{font-family:var(--font-mono);font-size:0.95rem;font-weight:600;color:var(--step-color);padding:4px 12px;border:1px solid var(--step-color);border-radius:20px;flex-shrink:0;}
+.step-era-tag{font-family:var(--font-mono);font-size:0.82rem;color:var(--text-faint);letter-spacing:0.04em;}
+.step-title{font-family:var(--font-display);font-size:2.3rem;font-weight:700;line-height:1.1;margin:6px 0 28px;letter-spacing:-0.01em;}
+.step-title .hl{color:var(--step-color);}
+h2.block-title{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--step-color);margin:40px 0 16px;padding-left:14px;border-left:3px solid var(--step-color);}
+.step-section p{margin-bottom:16px;color:var(--text);}
+.step-section p.muted{color:var(--text-muted);}
+.step-section em{color:var(--text);font-style:italic;}
+.step-section strong{color:var(--text);font-weight:600;}
+code.inline{font-family:var(--font-mono);font-size:0.86em;background:var(--bg-code);color:var(--accent);padding:2px 7px;border-radius:5px;border:1px solid var(--border-soft);}
+
+.code-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;}
+@media (max-width:760px){.code-compare{grid-template-columns:1fr;}}
+.code-block{background:var(--bg-code);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.code-block-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg-elevated);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.04em;}
+.code-block-head .label{color:var(--text-muted);text-transform:uppercase;}
+.code-block.before .code-block-head .label{color:var(--text-faint);}
+.code-block.after .code-block-head .label{color:var(--step-color);}
+.code-block pre{padding:16px;overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;line-height:1.6;color:#c9d1d9;}
+.code-block.single{grid-column:1/-1;}
+.tok-key{color:#ff7b72;}.tok-fn{color:#d2a8ff;}.tok-str{color:#a5d6ff;}.tok-com{color:#8b949e;font-style:italic;}.tok-num{color:#79c0ff;}.tok-tag{color:#7ee787;}
+
+.why-box{background:linear-gradient(135deg,var(--bg-panel),var(--bg-elevated));border:1px solid var(--step-color);border-radius:12px;padding:24px 26px;margin:28px 0;position:relative;overflow:hidden;}
+.why-box::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--step-color);}
+.why-box .why-label{font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--step-color);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.why-box p{color:var(--text);margin-bottom:10px;}
+.why-box p:last-child{margin-bottom:0;}
+
+.limit-box{background:var(--bg-code);border:1px solid var(--border);border-left:3px solid var(--danger);border-radius:8px;padding:18px 22px;margin:24px 0;}
+.limit-box .limit-label{font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--danger);margin-bottom:8px;}
+.limit-box p{color:var(--text-muted);margin-bottom:0;}
+
+.refs{margin:28px 0;background:var(--bg-panel);border:1px solid var(--border-soft);border-radius:10px;padding:20px 24px;}
+.refs-label{font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:14px;}
+.refs ul{list-style:none;}
+.refs li{padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:0.92rem;}
+.refs li:last-child{border-bottom:none;}
+.refs a{color:var(--accent);text-decoration:none;font-family:var(--font-mono);font-size:0.85rem;}
+.refs a:hover{text-decoration:underline;}
+.refs .ref-desc{color:var(--text-muted);display:block;font-size:0.84rem;margin-top:2px;}
+
+.step-nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;}
+.step-nav a{flex:1;text-decoration:none;padding:16px 20px;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;color:var(--text);transition:border-color 0.15s,background 0.15s;}
+.step-nav a:hover{border-color:var(--accent);background:var(--bg-elevated);}
+.step-nav a.next{text-align:right;}
+.step-nav a.disabled{opacity:0.3;pointer-events:none;}
+.step-nav .dir{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;}
+.step-nav .nm{display:block;font-weight:600;margin-top:4px;font-size:0.95rem;}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform 0.25s;}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .menu-toggle{display:block;}
+  .hero h1{font-size:2.4rem;}
+  .content{padding:0 24px;}
+}
+</style>
+</head>
+<body>
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">Frontend <span class="accent">Evolution</span></div>
+    <div class="sidebar-sub">Architettura · 2008 → 2026</div>
+  </div>
+  <ul class="timeline-nav">
+    <li class="nav-item"><a class="nav-link special" href="#intro"><span class="nav-dot" style="--dot-color:var(--text-faint)"></span><span class="nav-text"><span class="nav-step-name">Introduzione</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step0"><span class="nav-dot" style="--dot-color:var(--era-0)"></span><span class="nav-text"><span class="nav-step-label">Step 0</span><span class="nav-step-name">Vanilla flat</span><span class="nav-step-era">2008–2012</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step1"><span class="nav-dot" style="--dot-color:var(--era-1)"></span><span class="nav-text"><span class="nav-step-label">Step 1</span><span class="nav-step-name">Module Pattern</span><span class="nav-step-era">2010–2013</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step2"><span class="nav-dot" style="--dot-color:var(--era-2)"></span><span class="nav-text"><span class="nav-step-label">Step 2</span><span class="nav-step-name">AMD · RequireJS</span><span class="nav-step-era">2011–2014</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step3"><span class="nav-dot" style="--dot-color:var(--era-3)"></span><span class="nav-text"><span class="nav-step-label">Step 3</span><span class="nav-step-name">CommonJS · Browserify</span><span class="nav-step-era">2013–2015</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step4"><span class="nav-dot" style="--dot-color:var(--era-4)"></span><span class="nav-text"><span class="nav-step-label">Step 4</span><span class="nav-step-name">Webpack · ES6</span><span class="nav-step-era">2015–2017</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step5"><span class="nav-dot" style="--dot-color:var(--era-5)"></span><span class="nav-text"><span class="nav-step-label">Step 5</span><span class="nav-step-name">React CSR</span><span class="nav-step-era">2016–2019</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step6"><span class="nav-dot" style="--dot-color:var(--era-6)"></span><span class="nav-text"><span class="nav-step-label">Step 6</span><span class="nav-step-name">React SSR</span><span class="nav-step-era">2017–2020</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step7"><span class="nav-dot" style="--dot-color:var(--era-7)"></span><span class="nav-text"><span class="nav-step-label">Step 7</span><span class="nav-step-name">Next.js SSG · ISR</span><span class="nav-step-era">2020–2022</span></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#step8"><span class="nav-dot" style="--dot-color:var(--era-8)"></span><span class="nav-text"><span class="nav-step-label">Step 8</span><span class="nav-step-name">RSC · Streaming</span><span class="nav-step-era">2023–2026</span></span></a></li>
+    <li class="nav-item"><a class="nav-link special" href="#why-frameworks"><span class="nav-dot" style="--dot-color:var(--accent)"></span><span class="nav-text"><span class="nav-step-name">Perché un framework</span></span></a></li>
+  </ul>
+</nav>
+
+<main class="main"><div class="content">
+<section class="hero" id="intro">
+  <div class="hero-eyebrow">Corso navigabile · architettura del codice frontend</div>
+  <h1>L'evoluzione del frontend<span class="line2">raccontata da una drum machine</span></h1>
+  <p class="hero-lead">La stessa applicazione — una drum machine a 16 step con Web Audio API — riscritta nove volte, dal 2008 al 2026. Ogni riscrittura risponde a un limite concreto della precedente. Non è una rassegna di mode tecnologiche: è la catena causale che spiega <em>perché</em> oggi si usano React, i framework e i build tool moderni.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="num">9</span><span class="lbl">Step evolutivi</span></div>
+    <div class="hero-stat"><span class="num">18</span><span class="lbl">Anni di storia</span></div>
+    <div class="hero-stat"><span class="num">1</span><span class="lbl">Applicazione</span></div>
+    <div class="hero-stat"><span class="num">∞</span><span class="lbl">Self-paced</span></div>
+  </div>
+</section>
+<section class="step-section" style="--step-color:var(--accent)">
+  <h2 class="block-title">Come leggere questo materiale</h2>
+  <p>Ogni step ha la stessa struttura: il <strong>contesto storico</strong> che ne giustificava l'adozione, il <strong>confronto di codice</strong> con lo step precedente, un riquadro <strong>perché conta</strong> che mette a fuoco il guadagno architetturale, il <strong>limite</strong> che ha motivato lo step successivo, e i <strong>riferimenti ufficiali</strong> alle documentazioni di React, Next.js, MDN e Webpack.</p>
+  <p class="muted">Il filo conduttore è sempre lo stesso artefatto: la drum machine. Concentrarsi su cosa cambia tra uno step e l'altro nel modo di gestire stato, dipendenze e rendering è il modo più rapido per capire dove ogni tecnologia ha aggiunto valore reale.</p>
+</section>
+<section class="step-section" id="step0" style="--step-color:var(--era-0)">
+<div class="step-head"><span class="step-num">Step 0</span><span class="step-era-tag">2008–2012</span></div>
+<h1 class="step-title">Vanilla <span class="hl">HTML / CSS / JavaScript</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>All'inizio degli anni 2010 JavaScript era considerato un linguaggio di scripting di supporto, non una piattaforma per applicazioni complesse. Il codice di un'intera pagina viveva spesso in un singolo file. Le variabili globali erano la norma, i test unitari l'eccezione.</p>
+<p>La drum machine in questa forma usa tre layer separati: <strong>HTML</strong> per la struttura, <strong>CSS</strong> per la presentazione, <strong>JavaScript</strong> per il comportamento. Il pattern MVC è presente ma informale: <em>selectedSteps</em> e <em>activeStepIndex</em> sono il Model, <em>render()</em> è la View, <em>clock()</em> e <em>clickOnStep()</em> sono il Controller.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-block single"><div class="code-block-head"><span class="label">script.js — render O(n)</span></div><pre><span class="tok-com">// Ad ogni tick: riscansiona TUTTO il DOM</span>
+<span class="tok-key">function</span> <span class="tok-fn">render</span>() {
+  <span class="tok-fn">document</span>.<span class="tok-fn">querySelectorAll</span>(<span class="tok-str">'.step'</span>)
+    .<span class="tok-fn">forEach</span>((step, i) => {
+      step.classList.<span class="tok-fn">toggle</span>(
+        <span class="tok-str">'active'</span>, i === activeStepIndex);
+    });
+}
+<span class="tok-com">// 16 step → 16 operazioni per tick</span>
+<span class="tok-com">// 256 celle → 256 operazioni per tick</span></pre></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Questo step stabilisce la <strong>baseline</strong>: la separazione netta tra struttura, stile e comportamento è già una buona pratica che sopravvive fino a oggi. La regola <em>il Model è l'unica fonte di verità, il DOM è solo una sua proiezione</em> è lo stesso principio che React renderà sistematico.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Le variabili di stato sono proprietà globali di <code class='inline'>window</code>: qualunque script può sovrascriverle. <code class='inline'>render()</code> percorre tutto il DOM ad ogni aggiornamento — O(n) sul numero di elementi. Con applicazioni più grandi entrambi i problemi diventano insostenibili.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">MDN — Web Audio API</a><span class="ref-desc">Il motore di sintesi audio usato in tutti e 9 gli step: AudioContext, OscillatorNode, GainNode.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll" target="_blank" rel="noopener">MDN — querySelectorAll</a><span class="ref-desc">Il metodo di selezione DOM su cui si basa il render O(n) di questo step.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList" target="_blank" rel="noopener">MDN — Element.classList</a><span class="ref-desc">toggle() applica le classi di stato senza toccare lo style inline.</span></li></ul></div>
+<div class="step-nav"><a class="prev disabled"><span class="dir">← Precedente</span><span class="nm">—</span></a><a class="next" href="#step1"><span class="dir">Successivo →</span><span class="nm">Step 1 · Module Pattern + IIFE</span></a></div>
+</section>
+<section class="step-section" id="step1" style="--step-color:var(--era-1)">
+<div class="step-head"><span class="step-num">Step 1</span><span class="step-era-tag">2010–2013</span></div>
+<h1 class="step-title">Module Pattern + <span class="hl">IIFE</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>Il Module Pattern fu popolarizzato da Yahoo YUI nel 2007 e dal libro <em>JavaScript: The Good Parts</em> di Douglas Crockford nel 2008. L'idea centrale: sfruttare la <strong>closure</strong> — la capacità di una funzione di catturare lo scope esterno — per simulare la privacy che JavaScript non offriva come costrutto nativo.</p>
+<p>Il codice viene riorganizzato in quattro moduli IIFE sotto il namespace <code class='inline'>DrumMachine</code>: Config, Model, Audio, UI. Ogni modulo espone solo la sua API pubblica tramite <em>return</em>.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 0 — stato globale</span></div><pre><span class="tok-com">// Proprietà di window</span>
+<span class="tok-key">var</span> selectedSteps = [];
+<span class="tok-key">var</span> activeStepIndex = <span class="tok-num">0</span>;
+<span class="tok-com">// Chiunque può sovrascrivere</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 1 — closure privata</span></div><pre><span class="tok-key">var</span> DrumMachine = DrumMachine || {};
+DrumMachine.Model = (<span class="tok-key">function</span>() {
+  <span class="tok-key">var</span> _steps = [];  <span class="tok-com">// PRIVATO</span>
+  <span class="tok-key">return</span> {
+    <span class="tok-fn">toggleStep</span>: <span class="tok-key">function</span>(i) {
+      _steps[i] = !_steps[i];
+    }
+  };  <span class="tok-com">// solo API pubblica esposta</span>
+}());</pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>La <strong>closure</strong> elimina l'inquinamento del namespace globale: <code class='inline'>_steps</code> non è più accessibile dall'esterno. Questo è il primo passo concreto verso l'<em>incapsulamento</em> — lo stesso principio che porterà allo stato locale dei componenti React.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Le dipendenze tra moduli sono implicite nell'ordine dei tag <code class='inline'>&lt;script&gt;</code>. Se UI viene caricato prima di Model, l'applicazione fallisce con un errore silenzioso. Il render resta O(n).</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures" target="_blank" rel="noopener">MDN — Closures</a><span class="ref-desc">Il meccanismo linguistico su cui si fonda il Module Pattern: come una funzione cattura il suo scope.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Glossary/IIFE" target="_blank" rel="noopener">MDN — IIFE</a><span class="ref-desc">Immediately Invoked Function Expression: la funzione che crea lo scope privato del modulo.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step0"><span class="dir">← Precedente</span><span class="nm">Step 0 · Vanilla HTML / CSS / JavaScript</span></a><a class="next" href="#step2"><span class="dir">Successivo →</span><span class="nm">Step 2 · AMD + RequireJS</span></a></div>
+</section>
+<section class="step-section" id="step2" style="--step-color:var(--era-2)">
+<div class="step-head"><span class="step-num">Step 2</span><span class="step-era-tag">2011–2014</span></div>
+<h1 class="step-title">AMD + <span class="hl">RequireJS</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>RequireJS, rilasciato nel 2010 e maturato nel 2011-2012, implementava lo standard <strong>AMD</strong> (Asynchronous Module Definition): una specifica per definire moduli caricabili in modo asincrono senza dipendere dall'ordine dei tag script.</p>
+<p>Ogni modulo dichiara le proprie dipendenze nell'array di <code class='inline'>define([...])</code>. RequireJS costruisce il grafo ricorsivamente e inietta i moduli come parametri della factory function. L'HTML contiene un solo tag script.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 1 — dipendenza implicita</span></div><pre><span class="tok-com">// L'ordine nell'HTML è critico</span>
+<span class="tok-tag">&lt;script</span> src=<span class="tok-str">"config.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+<span class="tok-tag">&lt;script</span> src=<span class="tok-str">"model.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+<span class="tok-tag">&lt;script</span> src=<span class="tok-str">"ui.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+<span class="tok-com">// sbagliato l'ordine = crash</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 2 — dipendenza dichiarata</span></div><pre><span class="tok-com">// Le dipendenze sono nel codice</span>
+<span class="tok-fn">define</span>([<span class="tok-str">'config'</span>, <span class="tok-str">'model'</span>, <span class="tok-str">'audio'</span>],
+  <span class="tok-key">function</span>(Config, Model, Audio) {
+    <span class="tok-com">// RequireJS garantisce l'ordine</span>
+    <span class="tok-key">return</span> { init: init };
+  });</pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Le dipendenze diventano parte del <strong>contratto del modulo</strong>, non un presupposto sull'ordine dei tag. <code class='inline'>Model</code> e <code class='inline'>Audio</code> sono parametri locali iniettati, non variabili globali: questo rende i moduli sostituibili con mock nei test.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>La sintassi <code class='inline'>define([...], function(...))</code> è verbosa. Il caricamento asincrono produce decine di richieste HTTP separate in sviluppo. Il render resta O(n).</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://requirejs.org/docs/api.html" target="_blank" rel="noopener">RequireJS — API</a><span class="ref-desc">define() e require(): la sintassi AMD per dichiarare e risolvere dipendenze.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener">MDN — JavaScript modules</a><span class="ref-desc">Panoramica sull'evoluzione dei sistemi di moduli, da AMD a ES Modules.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step1"><span class="dir">← Precedente</span><span class="nm">Step 1 · Module Pattern + IIFE</span></a><a class="next" href="#step3"><span class="dir">Successivo →</span><span class="nm">Step 3 · CommonJS + Browserify</span></a></div>
+</section>
+<section class="step-section" id="step3" style="--step-color:var(--era-3)">
+<div class="step-head"><span class="step-num">Step 3</span><span class="step-era-tag">2013–2015</span></div>
+<h1 class="step-title">CommonJS + <span class="hl">Browserify</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>Node.js aveva reso JavaScript un linguaggio server-side adottando <strong>CommonJS</strong> come sistema di moduli: <code class='inline'>require()</code> per importare, <code class='inline'>module.exports</code> per esportare. Browserify (2011, maturo nel 2013-2014) portò questa sintassi nel browser tramite un <strong>build step</strong>.</p>
+<p>Browserify legge i file sorgente, segue tutti i require() ricorsivamente, e produce un singolo bundle. È il primo step con un <code class='inline'>package.json</code> e con test unitari eseguibili in Node.js senza browser.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 2 — AMD asincrono</span></div><pre><span class="tok-fn">define</span>([<span class="tok-str">'config'</span>],
+  <span class="tok-key">function</span>(Config) {
+    <span class="tok-com">// wrapper verboso</span>
+    <span class="tok-key">return</span> { /* ... */ };
+  });</pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 3 — CommonJS sincrono</span></div><pre><span class="tok-key">var</span> Config = <span class="tok-fn">require</span>(<span class="tok-str">'./config'</span>);
+<span class="tok-com">// sintassi identica a Node.js</span>
+module.exports = {
+  <span class="tok-fn">toggleStep</span>: <span class="tok-key">function</span>(i) { /*...*/ }
+};
+<span class="tok-com">// → testabile: node test/model.test.js</span></pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>La sintassi <code class='inline'>require()</code> / <code class='inline'>module.exports</code> è la stessa di Node.js: un solo sistema da imparare per browser e server. I moduli diventano <strong>testabili fuori dal browser</strong> — i 9 test del Model girano con <code class='inline'>node test/model.test.js</code>, senza DOM. La testabilità modifica il design: il metodo <em>reset()</em> esiste perché i test ne hanno bisogno.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Il build step è obbligatorio: ogni modifica richiede di rieseguire Browserify. Nessun hot reload nativo. Il render resta O(n).</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://nodejs.org/api/modules.html" target="_blank" rel="noopener">Node.js — CommonJS modules</a><span class="ref-desc">La specifica require() / module.exports che Browserify porta nel browser.</span></li>
+<li><a href="https://browserify.org/" target="_blank" rel="noopener">Browserify</a><span class="ref-desc">Il bundler che risolve il grafo dei require() a compile time.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step2"><span class="dir">← Precedente</span><span class="nm">Step 2 · AMD + RequireJS</span></a><a class="next" href="#step4"><span class="dir">Successivo →</span><span class="nm">Step 4 · Webpack + ES6 + Babel</span></a></div>
+</section>
+<section class="step-section" id="step4" style="--step-color:var(--era-4)">
+<div class="step-head"><span class="step-num">Step 4</span><span class="step-era-tag">2015–2017</span></div>
+<h1 class="step-title">Webpack + ES6 + <span class="hl">Babel</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>ECMAScript 2015 (ES6) è la revisione più significativa di JavaScript dalla sua nascita: <code class='inline'>import</code>/<code class='inline'>export</code> nativi, <code class='inline'>class</code>, arrow functions, template literals, destructuring. Babel (2014) compila ES6+ verso ES5 per la compatibilità coi browser dell'epoca.</p>
+<p>Webpack analizza staticamente il grafo degli import, applica <strong>tree shaking</strong> per eliminare il codice non usato, e abilita <strong>HMR</strong> (Hot Module Replacement): le modifiche si riflettono nel browser senza ricaricare la pagina.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 3 — require dinamico</span></div><pre><span class="tok-key">var</span> Config = <span class="tok-fn">require</span>(<span class="tok-str">'./config'</span>);
+<span class="tok-com">// runtime — non analizzabile</span>
+<span class="tok-com">// staticamente, no tree shaking</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 4 — import statico ES6</span></div><pre><span class="tok-key">import</span> { STEP_COUNT } <span class="tok-key">from</span> <span class="tok-str">'./config.js'</span>;
+<span class="tok-com">// statico → Webpack sa cosa è usato</span>
+<span class="tok-key">class</span> <span class="tok-fn">DrumModel</span> {
+  <span class="tok-key">get</span> <span class="tok-fn">steps</span>() { <span class="tok-key">return</span> [...<span class="tok-key">this</span>._steps]; }
+  <span class="tok-key">set</span> <span class="tok-fn">bpm</span>(v) { <span class="tok-key">this</span>._bpm = +v; }
+}</pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p><code class='inline'>import</code> statico abilita il <strong>tree shaking</strong>: Webpack rimuove dal bundle ogni export mai importato — impossibile con il require() dinamico di CommonJS. Le <strong>classi ES6 con getter/setter</strong> producono la sintassi <code class='inline'>Model.bpm = 140</code> che è esattamente quella delle props React. Le arrow functions eliminano il problema del <code class='inline'>this</code> nei callback. Ogni novità ES6 qui prepara il terreno per React.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Il Model è un singleton globale: lo stato è condiviso da tutta l'app. Il render resta O(n). Questi due limiti, rimasti invariati per cinque step, sono esattamente ciò che React risolve.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener">MDN — ES Modules</a><span class="ref-desc">import / export: la sintassi nativa dei moduli standardizzata in ES2015.</span></li>
+<li><a href="https://webpack.js.org/concepts/" target="_blank" rel="noopener">Webpack — Concepts</a><span class="ref-desc">Entry, output, loader, plugin: il modello mentale del bundler.</span></li>
+<li><a href="https://webpack.js.org/guides/tree-shaking/" target="_blank" rel="noopener">Webpack — Tree Shaking</a><span class="ref-desc">Come l'analisi statica degli import elimina il codice morto dal bundle.</span></li>
+<li><a href="https://babeljs.io/docs/" target="_blank" rel="noopener">Babel — Documentation</a><span class="ref-desc">Il compilatore che traduce ES6+ verso ES5 per la compatibilità coi browser.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step3"><span class="dir">← Precedente</span><span class="nm">Step 3 · CommonJS + Browserify</span></a><a class="next" href="#step5"><span class="dir">Successivo →</span><span class="nm">Step 5 · React CSR — Virtual DOM + Hooks</span></a></div>
+</section>
+<section class="step-section" id="step5" style="--step-color:var(--era-5)">
+<div class="step-head"><span class="step-num">Step 5</span><span class="step-era-tag">2016–2019</span></div>
+<h1 class="step-title">React <span class="hl">CSR — Virtual DOM + Hooks</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>React introduce due meccanismi che risolvono i limiti rimasti invariati per cinque step. Il <strong>Virtual DOM</strong>: React mantiene in memoria un albero dell'interfaccia, lo confronta con quello nuovo ad ogni cambio di stato (<em>reconciliation</em>), e aggiorna solo i nodi DOM effettivamente diversi. Gli <strong>Hooks</strong> (React 16.8, 2019): <code class='inline'>useState</code> per lo stato locale, <code class='inline'>useEffect</code> per i side effects con cleanup automatico.</p>
+<p>La documentazione ufficiale di React è esplicita su questo: la reconciliation calcola il numero minimo di aggiornamenti DOM necessari quando lo stato di un hook cambia. Il developer non itera più gli elementi: descrive cosa mostrare dato lo stato, React calcola il diff.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 0–4 — imperativo O(n)</span></div><pre><span class="tok-com">// COME aggiornare il DOM</span>
+<span class="tok-fn">querySelectorAll</span>(<span class="tok-str">'.step'</span>)
+  .<span class="tok-fn">forEach</span>((s, i) => {
+    s.classList.<span class="tok-fn">toggle</span>(<span class="tok-str">'active'</span>,
+      i === activeIndex);
+  });
+<span class="tok-com">// tutti gli step, ogni tick</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 5 — dichiarativo, Virtual DOM</span></div><pre><span class="tok-com">// COSA mostrare dato lo stato</span>
+<span class="tok-tag">&lt;StepButton</span>
+  active={i === activeIndex}
+  on={steps[i]} <span class="tok-tag">/&gt;</span>
+<span class="tok-com">// React aggiorna SOLO i nodi</span>
+<span class="tok-com">// le cui props sono cambiate</span></pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Il <strong>Virtual DOM</strong> elimina l'O(n): quando l'indice attivo avanza, React aggiorna un solo <code class='inline'>StepButton</code> invece di tutti e sedici. <code class='inline'>useState</code> crea <strong>stato locale al componente</strong>: due drum machine sulla stessa pagina avrebbero stati indipendenti, eliminando il singleton globale. <code class='inline'>useEffect</code> con la sua funzione di cleanup garantisce che il timer del clock venga cancellato al dismount — i memory leak degli step precedenti diventano strutturalmente impossibili.</p>
+<p>I <strong>custom hooks</strong> — funzioni il cui nome inizia con <code class='inline'>use</code> — permettono di estrarre e riutilizzare logica stateful. <code class='inline'>useSequencer</code> incapsula stato, clock, mute e BPM: è la versione React idiomatica del pattern MVC degli step precedenti.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>React in forma base è <strong>Client-Side Rendering</strong>: l'HTML iniziale è una shell vuota <code class='inline'>&lt;div id="root"&gt;&lt;/div&gt;</code>. L'utente vede pagina bianca finché il bundle (~150 KB) non è scaricato ed eseguito. I crawler che non eseguono JavaScript vedono HTML vuoto: SEO degradato.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener">React — Thinking in React</a><span class="ref-desc">Il modello dichiarativo: descrivere lo stato, lasciare a React il calcolo del DOM.</span></li>
+<li><a href="https://react.dev/reference/react/useState" target="_blank" rel="noopener">React — useState</a><span class="ref-desc">Lo stato locale al componente. L'identità del setter è stabile tra i re-render.</span></li>
+<li><a href="https://react.dev/reference/react/useEffect" target="_blank" rel="noopener">React — useEffect</a><span class="ref-desc">Side effects con cleanup. Gira dopo il commit del render; la funzione restituita pulisce le risorse.</span></li>
+<li><a href="https://react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">React — Custom Hooks</a><span class="ref-desc">Estrarre logica stateful riutilizzabile in funzioni use*.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step4"><span class="dir">← Precedente</span><span class="nm">Step 4 · Webpack + ES6 + Babel</span></a><a class="next" href="#step6"><span class="dir">Successivo →</span><span class="nm">Step 6 · React SSR + Hydration</span></a></div>
+</section>
+<section class="step-section" id="step6" style="--step-color:var(--era-6)">
+<div class="step-head"><span class="step-num">Step 6</span><span class="step-era-tag">2017–2020</span></div>
+<h1 class="step-title">React SSR + <span class="hl">Hydration</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>Il Server-Side Rendering risolve la pagina bianca del CSR: React viene eseguito sul server per ogni richiesta, produce HTML completo, lo consegna al browser. L'utente vede il contenuto immediatamente, senza attendere JavaScript.</p>
+<p>L'HTML del server è visivamente completo ma non interattivo. Il bundle JavaScript viene poi caricato e React esegue <code class='inline'>hydrateRoot()</code> invece di <code class='inline'>createRoot()</code>: percorre l'HTML esistente, lo confronta con il Virtual DOM, e — se coincidono — aggiunge solo gli event listener senza ricostruire il DOM.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 5 — createRoot (CSR)</span></div><pre><span class="tok-com">// HTML iniziale VUOTO</span>
+<span class="tok-tag">&lt;div</span> id=<span class="tok-str">"root"</span><span class="tok-tag">&gt;&lt;/div&gt;</span>
+
+<span class="tok-fn">createRoot</span>(root)
+  .<span class="tok-fn">render</span>(<span class="tok-tag">&lt;App /&gt;</span>);
+<span class="tok-com">// React costruisce da zero</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 6 — hydrateRoot (SSR)</span></div><pre><span class="tok-com">// HTML già pieno dal server</span>
+<span class="tok-tag">&lt;div</span> id=<span class="tok-str">"root"</span><span class="tok-tag">&gt;</span>...drum machine...<span class="tok-tag">&lt;/div&gt;</span>
+
+<span class="tok-fn">hydrateRoot</span>(root, <span class="tok-tag">&lt;App /&gt;</span>);
+<span class="tok-com">// React ADOTTA l'HTML esistente</span>
+<span class="tok-com">// aggiunge solo gli event listener</span></pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Il <strong>FCP</strong> (First Contentful Paint) diventa immediato: l'HTML arriva dal server già renderizzato. Il <strong>SEO</strong> è ripristinato: i crawler vedono markup reale. L'architettura usa due entry point — <code class='inline'>entry-server.jsx</code> con <em>renderToString</em> e <code class='inline'>entry-client.jsx</code> con <em>hydrateRoot</em> — e serializza lo stato iniziale in <code class='inline'>window.__SSR_STATE__</code> per garantire che client e server partano identici.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Serve un server Node.js sempre attivo, non più semplici file statici. Il gap tra <strong>FCP</strong> e <strong>TTI</strong> (Time To Interactive) è il costo dell'hydration: l'utente vede l'UI ma non può cliccare finché il bundle non è scaricato e idratato. Il bundle JavaScript resta invariato rispetto al CSR.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://react.dev/reference/react-dom/server/renderToString" target="_blank" rel="noopener">React — renderToString</a><span class="ref-desc">Genera HTML dai componenti React sul server.</span></li>
+<li><a href="https://react.dev/reference/react-dom/client/hydrateRoot" target="_blank" rel="noopener">React — hydrateRoot</a><span class="ref-desc">Aggancia React all'HTML generato dal server invece di ricostruirlo.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Glossary/First_contentful_paint" target="_blank" rel="noopener">MDN — First Contentful Paint</a><span class="ref-desc">La metrica che misura quando appare il primo contenuto significativo.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step5"><span class="dir">← Precedente</span><span class="nm">Step 5 · React CSR — Virtual DOM + Hooks</span></a><a class="next" href="#step7"><span class="dir">Successivo →</span><span class="nm">Step 7 · Next.js — SSG + ISR</span></a></div>
+</section>
+<section class="step-section" id="step7" style="--step-color:var(--era-7)">
+<div class="step-head"><span class="step-num">Step 7</span><span class="step-era-tag">2020–2022</span></div>
+<h1 class="step-title">Next.js — SSG + <span class="hl">ISR</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>Next.js sostituisce la configurazione manuale di webpack, Babel ed Express con un <strong>framework</strong> guidato da convenzioni. Lo <strong>SSG</strong> (Static Site Generation) porta l'SSR al suo estremo: se i dati non cambiano tra le visite, si esegue React una sola volta al build e si salva l'HTML statico, deployabile su CDN senza server.</p>
+<p>L'<strong>ISR</strong> (Incremental Static Regeneration) aggiunge la freschezza: la direttiva <code class='inline'>export const revalidate = 60</code> fa rigenerare la pagina in background ogni 60 secondi. Il App Router introduce il confine esplicito tra <strong>Server Components</strong> (default, zero JS nel client) e <strong>Client Components</strong> (<code class='inline'>'use client'</code>).</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 6 — SSR ad ogni richiesta</span></div><pre><span class="tok-com">// Il server esegue React</span>
+<span class="tok-com">// per OGNI richiesta HTTP</span>
+app.<span class="tok-fn">get</span>(<span class="tok-str">'*'</span>, (req, res) => {
+  <span class="tok-key">const</span> html = <span class="tok-fn">renderToString</span>(...);
+  res.<span class="tok-fn">send</span>(html);
+});</pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 7 — SSG a build time</span></div><pre><span class="tok-com">// Eseguito UNA volta a build time</span>
+<span class="tok-key">export default async function</span> <span class="tok-fn">Page</span>() {
+  <span class="tok-key">const</span> data = <span class="tok-key">await</span> <span class="tok-fn">getData</span>();
+  <span class="tok-key">return</span> <span class="tok-tag">&lt;Drum</span> data={data} <span class="tok-tag">/&gt;</span>;
+}
+<span class="tok-key">export const</span> revalidate = <span class="tok-num">60</span>; <span class="tok-com">// ISR</span></pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Lo SSG combina la <strong>velocità del CDN</strong> con il rendering React: FCP immediato, SEO perfetto, zero infrastruttura server. Il confine <strong>Server/Client Component</strong> riduce il bundle: solo i Client Components finiscono nel JavaScript inviato al browser. L'<code class='inline'>async/await</code> diretto in un Server Component sostituisce l'intera cerimonia di <em>getStaticProps</em> e <em>getServerSideProps</em> della precedente Pages Router.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>Le pagine SSG sono statiche per definizione; ISR mitiga ma non elimina il problema della freschezza. Il gap FCP-TTI dell'hydration resta: i Client Components vengono idratati per intero, anche le parti senza interattività.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://nextjs.org/docs/app/getting-started/server-and-client-components" target="_blank" rel="noopener">Next.js — Server and Client Components</a><span class="ref-desc">Il confine 'use client': quali componenti girano dove e cosa finisce nel bundle.</span></li>
+<li><a href="https://nextjs.org/docs/app/guides/incremental-static-regeneration" target="_blank" rel="noopener">Next.js — Incremental Static Regeneration</a><span class="ref-desc">revalidate: rigenerare HTML statico in background senza rebuild completo.</span></li>
+<li><a href="https://nextjs.org/docs/app/building-your-application/rendering/server-components" target="_blank" rel="noopener">Next.js — Server Components</a><span class="ref-desc">Componenti che girano sul server con async/await diretto, zero JS nel client.</span></li>
+<li><a href="https://react.dev/reference/rsc/server-components" target="_blank" rel="noopener">React — Server Components</a><span class="ref-desc">La primitiva React su cui Next.js App Router costruisce il rendering server-first.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step6"><span class="dir">← Precedente</span><span class="nm">Step 6 · React SSR + Hydration</span></a><a class="next" href="#step8"><span class="dir">Successivo →</span><span class="nm">Step 8 · React Server Components + Streaming</span></a></div>
+</section>
+<section class="step-section" id="step8" style="--step-color:var(--era-8)">
+<div class="step-head"><span class="step-num">Step 8</span><span class="step-era-tag">2023–2026</span></div>
+<h1 class="step-title">React Server Components + <span class="hl">Streaming</span></h1>
+<h2 class="block-title">Contesto storico</h2>
+<p>I <strong>React Server Components</strong> (RSC) spostano la distinzione dal livello di pagina al livello del singolo componente. L'output di un Server Component non è HTML ma un formato serializzato — il <strong>RSC Payload</strong> — che React usa per aggiornare l'albero senza ricostruire il DOM. Il codice del componente non attraversa mai la rete: zero JavaScript nel bundle client.</p>
+<p>Lo <strong>Streaming</strong> con <code class='inline'>Suspense</code> invia la shell immediatamente e continua a inviare chunk man mano che i componenti asincroni completano i fetch. Il browser inserisce i chunk in tempo reale: l'utente vede contenuto progressivo invece di attendere tutto insieme.</p>
+<h2 class="block-title">Confronto di codice</h2>
+<div class="code-compare"><div class="code-block before"><div class="code-block-head"><span class="label">Step 5–7 — bundle monolitico</span></div><pre><span class="tok-com">// Tutto nel bundle client</span>
+<span class="tok-com">// React + App completa</span>
+<span class="tok-com">// anche componenti statici</span>
+<span class="tok-com">// ~150 KB scaricati sempre</span></pre></div><div class="code-block after"><div class="code-block-head"><span class="label">Step 8 — RSC + Suspense streaming</span></div><pre><span class="tok-com">// Server Component: 0 KB client</span>
+<span class="tok-key">async function</span> <span class="tok-fn">PresetsPanel</span>() {
+  <span class="tok-key">const</span> p = <span class="tok-key">await</span> <span class="tok-fn">db</span>.<span class="tok-fn">query</span>();
+  <span class="tok-key">return</span> <span class="tok-tag">&lt;ul&gt;</span>...<span class="tok-tag">&lt;/ul&gt;</span>;
+}
+<span class="tok-tag">&lt;Suspense</span> fallback={<span class="tok-tag">&lt;Skeleton/&gt;</span>}<span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;PresetsPanel /&gt;</span>  <span class="tok-com">// streamed</span>
+<span class="tok-tag">&lt;/Suspense&gt;</span></pre></div></div>
+<div class="why-box"><div class="why-label">◆ Perché questo cambiamento conta</div><p>Il <strong>bundle client si riduce drasticamente</strong>: <code class='inline'>PresetsPanel</code> e <code class='inline'>BuildInfo</code> non hanno JavaScript nel browser perché non ne hanno bisogno. In applicazioni con molta logica server la riduzione arriva al 50-70%. Lo <strong>Streaming</strong> rende il FCP progressivo: la shell appare a 0ms, i dati lenti arrivano chunk per chunk sulla stessa connessione HTTP. <code class='inline'>Suspense</code> è la primitiva dichiarativa per l'asincronia: nessun loading state gestito a mano.</p>
+<p>Il vincolo: i Server Components non possono passare funzioni come props ai Client Components — le funzioni non sono serializzabili. La comunicazione da client verso server avviene tramite <strong>Server Actions</strong> (<code class='inline'>'use server'</code>); tra Client Components tramite eventi o store.</p></div>
+<h2 class="block-title">Il limite che motiva lo step successivo</h2>
+<div class="limit-box"><div class="limit-label">▲ Limite</div><p>RSC risolve il bundle size e introduce complessità: il confine server/client va gestito consapevolmente, i Server Actions sono una nuova categoria di codice, il debug di componenti che girano in due ambienti richiede strumenti nuovi. L'evoluzione non è finita — Signals, compilatori che eliminano il Virtual DOM, edge computing sono le direzioni aperte.</p></div>
+<div class="refs"><div class="refs-label">⬡ Riferimenti ufficiali</div><ul><li><a href="https://react.dev/reference/rsc/server-components" target="_blank" rel="noopener">React — Server Components</a><span class="ref-desc">Componenti che girano solo sul server e producono RSC Payload, non HTML.</span></li>
+<li><a href="https://react.dev/reference/react/Suspense" target="_blank" rel="noopener">React — Suspense</a><span class="ref-desc">La primitiva dichiarativa per lo streaming e gli stati di caricamento.</span></li>
+<li><a href="https://react.dev/reference/rsc/server-functions" target="_blank" rel="noopener">React — Server Functions</a><span class="ref-desc">Server Actions: funzioni 'use server' chiamabili dai Client Components.</span></li>
+<li><a href="https://nextjs.org/docs/app/api-reference/file-conventions/loading" target="_blank" rel="noopener">Next.js — Streaming with Suspense</a><span class="ref-desc">loading.tsx e Suspense boundaries per lo streaming progressivo dell'HTML.</span></li></ul></div>
+<div class="step-nav"><a class="prev" href="#step7"><span class="dir">← Precedente</span><span class="nm">Step 7 · Next.js — SSG + ISR</span></a><a class="next" href="#why-frameworks"><span class="dir">Successivo →</span><span class="nm">Perché un framework</span></a></div>
+</section><section class="step-section" id="why-frameworks" style="--step-color:var(--accent)">
+<div class="step-head"><span class="step-num">Sintesi</span><span class="step-era-tag">La tesi del corso</span></div>
+<h1 class="step-title">Perché evolvere verso <span class="hl">un framework</span> e tool moderni</h1>
+<h2 class="block-title">Non è moda: è una catena causale</h2>
+<p>La timeline che questo corso ripercorre non è una successione di tendenze. Ogni step risolve un <strong>problema concreto e misurabile</strong> del precedente. Il namespace globale inquinato porta al Module Pattern. Le dipendenze implicite portano ad AMD e poi a CommonJS. La verbosità e l'assenza di analisi statica portano a ES Modules e Webpack. Il render O(n) e lo stato singleton portano a React. La pagina bianca del CSR porta all'SSR. Il bundle monolitico porta ai Server Components.</p>
+<p>Chi salta direttamente a React senza aver vissuto questi limiti vede il framework come una scatola magica. Chi ne ha attraversato la storia lo vede per quello che è: <em>la soluzione sistematica a problemi che prima si risolvevano a mano, in modo fragile e non scalabile.</em></p>
+<h2 class="block-title">Cosa garantisce un framework che il vanilla non garantisce</h2>
+<p>Il <strong>Virtual DOM</strong> rende l'efficienza del rendering una proprietà del framework, non una responsabilità del programmatore. In vanilla, mantenere aggiornamenti DOM efficienti su un'interfaccia complessa richiede disciplina costante e codice fragile. React lo rende automatico: si descrive lo stato desiderato, il framework calcola il diff minimo.</p>
+<p>Lo <strong>stato locale ai componenti</strong> rende l'isolamento una proprietà strutturale. In vanilla lo stato condiviso degenera in variabili globali che nessuno controlla. <code class="inline">useState</code> garantisce che ogni componente possieda il proprio stato, componibile e isolato per costruzione.</p>
+<p>Il <strong>lifecycle dichiarativo</strong> rende i memory leak strutturalmente improbabili. La funzione di cleanup di <code class="inline">useEffect</code> viene eseguita da React al momento giusto, indipendentemente da come il componente viene rimosso. In vanilla, dimenticare un <code class="inline">clearInterval</code> o un <code class="inline">removeEventListener</code> è un errore silenzioso e comune.</p>
+<h2 class="block-title">Cosa garantiscono i tool moderni</h2>
+<p>Il <strong>build tool</strong> trasforma il codice sorgente leggibile in codice ottimizzato per la produzione: tree shaking che elimina il codice morto, minificazione, code splitting, HMR che rende il ciclo di sviluppo misurabile in millisecondi. Questi non sono lussi: su un'applicazione reale la differenza tra un bundle ottimizzato e uno non ottimizzato è la differenza tra un'app usabile e una che gli utenti abbandonano.</p>
+<p>Il <strong>framework full-stack</strong> (Next.js) rende le strategie di rendering — statico, server-side, incrementale, streaming — scelte di una riga di configurazione invece di architetture da costruire da zero. La stessa drum machine che in Step 6 richiedeva due entry point, un server Express e la serializzazione manuale dello stato, in Step 7 è una funzione <code class="inline">async</code> con una direttiva <code class="inline">export const revalidate</code>.</p>
+<div class="why-box"><div class="why-label">◆ La conclusione</div>
+<p>Ogni architettura ha risolto il problema del predecessore introducendo un nuovo trade-off. Non esiste la soluzione finale: esiste la soluzione adatta al contesto. Per una dashboard interna, il CSR di Step 5 è ancora la scelta corretta. Per un e-commerce pubblico, lo streaming RSC di Step 8 è quasi obbligatorio.</p>
+<p>Conoscere la <strong>catena causale completa</strong> è ciò che distingue chi sceglie una tecnologia per moda da chi la sceglie perché ne comprende il trade-off. Questo è l'obiettivo del corso.</p></div>
+<div class="refs"><div class="refs-label">⬡ Documentazione ufficiale di riferimento</div><ul>
+<li><a href="https://react.dev/learn" target="_blank" rel="noopener">react.dev — Learn React</a><span class="ref-desc">Il punto di partenza ufficiale: il modello dichiarativo, hooks, gestione dello stato.</span></li>
+<li><a href="https://nextjs.org/docs" target="_blank" rel="noopener">nextjs.org/docs — Next.js Documentation</a><span class="ref-desc">App Router, Server Components, strategie di rendering, ISR e streaming.</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener">developer.mozilla.org — MDN Web Docs</a><span class="ref-desc">Il riferimento per le API native del browser su cui tutto il resto si costruisce.</span></li>
+<li><a href="https://webpack.js.org/concepts/" target="_blank" rel="noopener">webpack.js.org — Webpack Concepts</a><span class="ref-desc">Bundling, loader, tree shaking, code splitting.</span></li>
+</ul></div>
+<div class="step-nav"><a class="prev" href="#step8"><span class="dir">← Precedente</span><span class="nm">Step 8 · RSC + Streaming</span></a><a class="next" href="#intro"><span class="dir">Torna su ↑</span><span class="nm">Introduzione</span></a></div>
+</section>
+</div></main>
+<script>
+(function(){
+  const sections=document.querySelectorAll('.step-section[id], .hero[id]');
+  const navLinks=document.querySelectorAll('.nav-link');
+  const linkFor=(id)=>{for(const l of navLinks){if(l.getAttribute('href')==='#'+id)return l;}return null;};
+  const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(l=>l.classList.remove('active'));const link=linkFor(e.target.id);if(link)link.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+  navLinks.forEach(l=>l.addEventListener('click',()=>{if(window.innerWidth<=900)document.querySelector('.sidebar').classList.remove('open');}));
+})();
+</script>
+</body>
+</html>

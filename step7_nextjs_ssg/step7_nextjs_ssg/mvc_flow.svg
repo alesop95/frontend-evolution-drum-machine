@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 400" role="img">
+<title>Step 7 — Next.js: flusso dati dal Server Component al Client Component</title>
+<desc>Flusso dati Next.js App Router. Il Server Component esegue async/await a build time, calcola props, le passa al Client Component come dati serializzati (JSON). Il Client Component riceve le props, inizializza useState, e il flusso React unidirezionale riprende identico a Step 5.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#70e0b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:system-ui,sans-serif;}
+    .sm{font-size:11px;fill:#666;}
+    .ti{font-size:13px;font-weight:600;}
+    .su{font-size:11px;}
+    .code{font-family:monospace;font-size:10px;}
+    .red{font-size:11px;fill:#A32D2D;}
+    .grn{font-size:11px;fill:#085041;}
+  </style>
+</defs>
+
+<!-- === SERVER SIDE (build time) === -->
+<rect x="24" y="14" width="650" height="20" rx="4" fill="#060e0a" stroke="#2a6040" stroke-width="0.5"/>
+<text x="349" y="24" text-anchor="middle" dominant-baseline="central" class="code" fill="#70e0b0">BUILD TIME — Server Component eseguito in Node.js da next build</text>
+
+<rect x="24" y="42" width="300" height="60" rx="6" fill="#0f2018" stroke="#70e0b0" stroke-width="0.5"/>
+<text x="174" y="62" text-anchor="middle" dominant-baseline="central" class="ti" fill="#70e0b0">page.jsx (Server Component)</text>
+<text x="174" y="80" text-anchor="middle" dominant-baseline="central" class="code" fill="#2a6040">async getBuildTimeData()</text>
+<text x="174" y="94" text-anchor="middle" dominant-baseline="central" class="code" fill="#2a6040">→ presets[], defaultBpm, pattern</text>
+
+<!-- Props serializzate -->
+<line x1="324" y1="72" x2="358" y2="72" stroke="#70e0b0" stroke-width="1" marker-end="url(#ag)"/>
+<text x="341" y="65" text-anchor="middle" class="sm" fill="#70e0b0">props</text>
+<text x="341" y="78" class="code" fill="#2a6040">JSON</text>
+
+<rect x="358" y="42" width="316" height="60" rx="6" fill="#0a1520" stroke="#4080c0" stroke-width="0.5"/>
+<text x="516" y="62" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">DrumMachineClient</text>
+<text x="516" y="80" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">riceve: defaultPattern, presets</text>
+<text x="516" y="94" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">inizializza useState con questi dati</text>
+
+<!-- Confine server/client -->
+<rect x="24" y="116" width="650" height="16" rx="4" fill="#1a3028" stroke="none"/>
+<text x="349" y="124" text-anchor="middle" dominant-baseline="central" class="code" fill="#70e0b0">CONFINE SERVER / CLIENT — 'use client' — dopo questo punto: browser + React hooks</text>
+
+<!-- === CLIENT SIDE (identico step 5) === -->
+<text x="110" y="148" text-anchor="middle" class="sm">useState</text>
+<text x="350" y="148" text-anchor="middle" class="sm">JSX / Virtual DOM</text>
+<text x="590" y="148" text-anchor="middle" class="sm">Callbacks</text>
+<line x1="230" y1="154" x2="230" y2="265" stroke="#1a3028" stroke-width="0.5"/>
+<line x1="470" y1="154" x2="470" y2="265" stroke="#1a3028" stroke-width="0.5"/>
+
+<rect x="24" y="156" width="196" height="52" rx="6" fill="#0a1520" stroke="#4080c0" stroke-width="0.5"/>
+<text x="122" y="174" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">useState locali</text>
+<text x="122" y="192" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">steps[], soundTypes[]</text>
+<text x="122" y="206" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">bpm, playing, muted</text>
+
+<rect x="254" y="156" width="196" height="52" rx="6" fill="#0a1520" stroke="#306080" stroke-width="0.5"/>
+<text x="352" y="174" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">JSX = f(state)</text>
+<text x="352" y="192" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">Virtual DOM diff</text>
+<text x="352" y="206" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">Aggiorna solo nodi cambiati</text>
+
+<rect x="484" y="156" width="196" height="52" rx="6" fill="#0a1520" stroke="#306080" stroke-width="0.5"/>
+<text x="582" y="174" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">toggleStep</text>
+<text x="582" y="192" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">loadPreset (nuovo)</text>
+<text x="582" y="206" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">Audio.trigger(type)</text>
+
+<line x1="220" y1="182" x2="252" y2="182" stroke="#4080c0" stroke-width="1" marker-end="url(#a)"/>
+<text x="236" y="176" text-anchor="middle" class="sm">props</text>
+<line x1="675" y1="182" x2="452" y2="182" stroke="#888" stroke-width="0.8" marker-end="url(#a)"/>
+<path d="M 484 206 L 450 206 L 450 252 L 122 252 L 122 210" fill="none" stroke="#888" stroke-width="0.8" marker-end="url(#a)"/>
+<line x1="352" y1="210" x2="352" y2="272" stroke="#4080c0" stroke-width="1" marker-end="url(#a)"/>
+
+<rect x="154" y="272" width="400" height="28" rx="6" fill="#081510" stroke="#1a3028" stroke-width="0.5"/>
+<text x="354" y="282" text-anchor="middle" dominant-baseline="central" class="ti" fill="#2a6040">DOM reale — aggiornato da React</text>
+<text x="354" y="296" text-anchor="middle" dominant-baseline="central" class="su" fill="#1a3028">identico a Step 5 — Virtual DOM diff</text>
+
+<!-- Vantaggi -->
+<rect x="24" y="316" width="310" height="56" rx="6" fill="none" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="30" y="334" class="grn">Novita' vs SSR custom (Step 6):</text>
+<text x="30" y="350" class="grn">Confine server/client esplicito ('use client')</text>
+<text x="30" y="366" class="grn">Bundle JS solo per Client Components — piu' piccolo</text>
+<text x="30" y="380" class="grn">Server Component: dati a build time senza JS nel bundle</text>
+
+<!-- Limite -->
+<rect x="354" y="316" width="320" height="56" rx="6" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="360" y="334" class="red">Limite ancora presente:</text>
+<text x="360" y="350" class="red">DrumMachineClient viene hydratato intero</text>
+<text x="360" y="366" class="red">Anche le parti statiche (label, struttura)</text>
+<text x="360" y="380" class="red">hanno bisogno di hydration</text>
+
+</svg>

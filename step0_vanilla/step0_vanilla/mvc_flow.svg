@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 420" role="img">
+<title>Step 0 — Vanilla: flusso MVC dettagliato</title>
+<desc>Flusso dati nel pattern MVC vanilla flat: eventi del Controller modificano il Model, render() legge il Model e aggiorna il DOM. Il DOM non viene mai letto per inferire lo stato.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text { font-family: system-ui, sans-serif; }
+    .sm  { font-size: 11px; fill: #666; }
+    .ti  { font-size: 13px; font-weight: 600; }
+    .su  { font-size: 11px; }
+    .red { font-size: 11px; fill: #A32D2D; }
+  </style>
+</defs>
+
+<!-- Titolo colonne -->
+<text x="116" y="24" text-anchor="middle" class="sm">Model</text>
+<text x="350" y="24" text-anchor="middle" class="sm">View — render()</text>
+<text x="584" y="24" text-anchor="middle" class="sm">Controller</text>
+<line x1="233" y1="30" x2="233" y2="280" stroke="#ccc" stroke-width="0.5"/>
+<line x1="467" y1="30" x2="467" y2="280" stroke="#ccc" stroke-width="0.5"/>
+
+<!-- Model -->
+<rect x="30" y="40" width="186" height="48" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="123" y="61" text-anchor="middle" dominant-baseline="central" class="ti" fill="#26215C">selectedSteps[]</text>
+<text x="123" y="77" text-anchor="middle" dominant-baseline="central" class="su" fill="#3C3489">Array(16).fill(false)</text>
+
+<rect x="30" y="104" width="186" height="48" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="123" y="125" text-anchor="middle" dominant-baseline="central" class="ti" fill="#26215C">activeStepIndex</text>
+<text x="123" y="141" text-anchor="middle" dominant-baseline="central" class="su" fill="#3C3489">intero 0–15 · mute</text>
+
+<!-- View -->
+<rect x="257" y="40" width="186" height="48" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="350" y="61" text-anchor="middle" dominant-baseline="central" class="ti" fill="#04342C">render()</text>
+<text x="350" y="77" text-anchor="middle" dominant-baseline="central" class="su" fill="#085041">legge Model, scrive DOM</text>
+
+<rect x="257" y="104" width="186" height="48" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="350" y="125" text-anchor="middle" dominant-baseline="central" class="ti" fill="#04342C">querySelectorAll</text>
+<text x="350" y="141" text-anchor="middle" dominant-baseline="central" class="su" fill="#085041">forEach + classList.toggle</text>
+
+<!-- Controller -->
+<rect x="481" y="40" width="189" height="48" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="575" y="61" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4A1B0C">clock()</text>
+<text x="575" y="77" text-anchor="middle" dominant-baseline="central" class="su" fill="#712B13">setInterval ogni 500ms</text>
+
+<rect x="481" y="104" width="189" height="48" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="575" y="125" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4A1B0C">clickOnStep(event)</text>
+<text x="575" y="141" text-anchor="middle" dominant-baseline="central" class="su" fill="#712B13">onclick + getAttribute</text>
+
+<!-- Arrows -->
+<!-- Model -> View -->
+<line x1="216" y1="64" x2="255" y2="64" stroke="#7F77DD" stroke-width="1" marker-end="url(#a)"/>
+<text x="235" y="58" text-anchor="middle" class="sm">legge</text>
+
+<!-- Controller -> render call -->
+<line x1="669" y1="64" x2="445" y2="64" stroke="#D85A30" stroke-width="1" marker-end="url(#a)"/>
+<text x="557" y="58" text-anchor="middle" class="sm" fill="#993C1D">chiama</text>
+
+<!-- Controller -> Model (modify) loop under -->
+<path d="M 481 128 L 450 128 L 450 210 L 123 210 L 123 154" fill="none" stroke="#D85A30" stroke-width="1" marker-end="url(#a)"/>
+<text x="286" y="224" text-anchor="middle" class="sm" fill="#993C1D">modifica Model</text>
+
+<!-- View -> DOM -->
+<line x1="350" y1="154" x2="350" y2="244" stroke="#1D9E75" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- DOM boxes -->
+<text x="350" y="262" text-anchor="middle" class="sm">DOM aggiornato da render()</text>
+<rect x="30" y="270" width="180" height="38" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="120" y="285" text-anchor="middle" dominant-baseline="central" class="ti" fill="#2C2C2A">.step.active-step</text>
+<text x="120" y="299" text-anchor="middle" dominant-baseline="central" class="su" fill="#5F5E5A">playhead</text>
+
+<rect x="260" y="270" width="180" height="38" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="350" y="285" text-anchor="middle" dominant-baseline="central" class="ti" fill="#2C2C2A">.dot.clicked</text>
+<text x="350" y="299" text-anchor="middle" dominant-baseline="central" class="su" fill="#5F5E5A">step attivato</text>
+
+<rect x="490" y="270" width="180" height="38" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="580" y="285" text-anchor="middle" dominant-baseline="central" class="ti" fill="#2C2C2A">#icon.muted-icon</text>
+<text x="580" y="299" text-anchor="middle" dominant-baseline="central" class="su" fill="#5F5E5A">mute visibile</text>
+
+<!-- onclick back to controller -->
+<path d="M 670 289 L 690 289 L 690 128 L 672 128" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="691" y="214" text-anchor="start" class="sm">onclick</text>
+
+<!-- Regola fondamentale -->
+<rect x="30" y="326" width="640" height="28" rx="6" fill="none" stroke="#7F77DD" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="350" y="336" text-anchor="middle" class="sm" fill="#3C3489">Regola MVC: il DOM non viene mai interrogato per inferire lo stato. Lo stato vive nel Model.</text>
+<text x="350" y="349" text-anchor="middle" class="sm" fill="#3C3489">render() e una funzione pura del Model: stesso Model = stesso DOM, sempre.</text>
+
+<!-- Limite -->
+<rect x="30" y="368" width="640" height="36" rx="6" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="350" y="381" text-anchor="middle" class="red">Limite: querySelectorAll percorre l'intero DOM ad ogni tick.</text>
+<text x="350" y="396" text-anchor="middle" class="red">Con 256 celle (16x16) ogni battito aggiorna tutti i nodi anche se uno solo e cambiato.</text>
+
+</svg>

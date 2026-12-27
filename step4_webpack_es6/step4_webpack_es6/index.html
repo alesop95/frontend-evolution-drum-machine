@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — Webpack + ES6 Modules (2015–2017)</title>
+<!--
+  Struttura identica a Step 3: un solo script tag che punta al bundle.
+  La differenza rispetto a Browserify è nel processo di build, non nell'HTML.
+
+  Per eseguire in sviluppo (con HMR):
+    npm install
+    npm run dev
+    → apre http://localhost:8080 con hot reload
+
+  Per produrre il bundle di produzione:
+    npm run build
+    → genera dist/bundle.js (minificato, tree-shaken)
+
+  Il file dist/bundle.js incluso nello zip è già compilato.
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <div class="epoch">Refactoring #4 &nbsp;—&nbsp; Webpack + ES6 Modules + Babel &nbsp;·&nbsp; 2015–2017</div>
+</header>
+
+<div id="drum-machine">
+  <div id="controls">
+    <div id="controls-left">
+      <button id="mute-btn" title="Toggle mute">&#128266;</button>
+      <button id="play-btn">&#9654; Play</button>
+      <span class="ctrl-label">BPM</span>
+      <input type="range" id="bpm-range" min="60" max="200" step="1" value="120">
+      <span id="bpm-val">120</span>
+    </div>
+    <span id="step-display">step —</span>
+  </div>
+  <div id="tunes"></div>
+  <div id="bar"></div>
+  <div id="osc-wrap">
+    <span class="osc-label">Oscilloscope</span>
+    <canvas id="oscilloscope"></canvas>
+  </div>
+  <div id="status">
+    <span><span class="status-led" id="audio-led"></span>Web Audio API</span>
+    <span id="status-msg">Click play to start</span>
+    <span>ES6 Modules · Webpack · Babel</span>
+  </div>
+</div>
+
+<div id="info-panel">
+  <div class="info-title">Architettura — Webpack + ES6 Modules (2015–2017)</div>
+  I moduli usano la sintassi ES6 nativa: <code>import Config from './modules/config.js'</code>
+  e <code>export default {...}</code>. Babel compila ES6+ verso ES5 per compatibilità.
+  Webpack gestisce il grafo dei moduli, produce il bundle e abilita
+  <code>HMR</code> in sviluppo — le modifiche si riflettono nel browser
+  senza ricaricare la pagina. Tree shaking elimina il codice non usato dal bundle finale.
+</div>
+
+<script src="dist/bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 430" role="img">
+<title>Step 3 — CommonJS: flusso MVC con dependency injection e unit test</title>
+<desc>Flusso MVC CommonJS. La dipendenza Audio viene iniettata in UI.init(audioModule) invece di essere richiesta internamente. Questo rende il Controller testabile: nei test si passa un mockAudio che non produce suono ma registra le chiamate. Il render() rimane O(n).</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text  { font-family: system-ui, sans-serif; }
+    .sm   { font-size: 11px; fill: #666; }
+    .ti   { font-size: 13px; font-weight: 600; }
+    .su   { font-size: 11px; }
+    .code { font-family: monospace; font-size: 10px; }
+    .red  { font-size: 11px; fill: #A32D2D; }
+    .grn  { font-size: 11px; fill: #085041; }
+  </style>
+</defs>
+
+<!-- Colonne -->
+<text x="110" y="22" text-anchor="middle" class="sm">Model</text>
+<text x="350" y="22" text-anchor="middle" class="sm">View — _render()</text>
+<text x="590" y="22" text-anchor="middle" class="sm">Controller</text>
+<line x1="230" y1="28" x2="230" y2="270" stroke="#202830" stroke-width="0.5"/>
+<line x1="470" y1="28" x2="470" y2="270" stroke="#202830" stroke-width="0.5"/>
+
+<!-- require sincrono (sopra i nodi) -->
+<rect x="24" y="32" width="650" height="26" rx="4" fill="#0c1810" stroke="#60c8a0" stroke-width="0.5"/>
+<text x="349" y="45" text-anchor="middle" dominant-baseline="central" class="code" fill="#60c8a0">var Config = require('./config');  var Model = require('./model');  // sincrono — risolto da Browserify</text>
+
+<!-- Model -->
+<rect x="24" y="76" width="196" height="52" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="122" y="98" text-anchor="middle" dominant-baseline="central" class="ti" fill="#26215C">module.exports</text>
+<text x="122" y="114" text-anchor="middle" dominant-baseline="central" class="su" fill="#3C3489">stesso contratto degli step precedenti</text>
+
+<rect x="24" y="142" width="196" height="52" rx="6" fill="#CECBF6" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="122" y="164" text-anchor="middle" dominant-baseline="central" class="ti" fill="#26215C">reset()</text>
+<text x="122" y="180" text-anchor="middle" dominant-baseline="central" class="su" fill="#3C3489">nuovo — necessario per i test</text>
+
+<!-- View -->
+<rect x="254" y="76" width="196" height="52" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="352" y="98" text-anchor="middle" dominant-baseline="central" class="ti" fill="#04342C">_render()</text>
+<text x="352" y="114" text-anchor="middle" dominant-baseline="central" class="su" fill="#085041">invariato — querySelectorAll O(n)</text>
+
+<rect x="254" y="142" width="196" height="52" rx="6" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="352" y="164" text-anchor="middle" dominant-baseline="central" class="ti" fill="#04342C">classList.toggle</text>
+<text x="352" y="180" text-anchor="middle" dominant-baseline="central" class="su" fill="#085041">stesso meccanismo Step 0-1-2</text>
+
+<!-- Controller -->
+<rect x="484" y="76" width="192" height="52" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="580" y="98" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4A1B0C">_clock() · eventi</text>
+<text x="580" y="114" text-anchor="middle" dominant-baseline="central" class="su" fill="#712B13">chiama _Audio.trigger()</text>
+
+<rect x="484" y="142" width="192" height="52" rx="6" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+<text x="580" y="164" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4A1B0C">init(audioModule)</text>
+<text x="580" y="180" text-anchor="middle" dominant-baseline="central" class="su" fill="#712B13">Audio iniettato — non hardcoded</text>
+
+<!-- Arrows -->
+<line x1="220" y1="102" x2="252" y2="102" stroke="#7F77DD" stroke-width="1" marker-end="url(#a)"/>
+<text x="236" y="96" text-anchor="middle" class="sm">legge</text>
+<line x1="675" y1="102" x2="452" y2="102" stroke="#D85A30" stroke-width="1" marker-end="url(#a)"/>
+<text x="563" y="96" text-anchor="middle" class="sm" fill="#993C1D">chiama</text>
+<path d="M 484 168 L 450 168 L 450 220 L 122 220 L 122 196" fill="none" stroke="#D85A30" stroke-width="1" marker-end="url(#a)"/>
+<text x="286" y="234" text-anchor="middle" class="sm" fill="#993C1D">Model.toggleStep(i)</text>
+<line x1="352" y1="196" x2="352" y2="264" stroke="#1D9E75" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- DOM -->
+<text x="352" y="282" text-anchor="middle" class="sm">DOM — identico agli step precedenti</text>
+<rect x="24" y="288" width="648" height="30" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+<text x="348" y="299" text-anchor="middle" dominant-baseline="central" class="ti" fill="#2C2C2A">.step.active · .dot.on · mute-btn.muted</text>
+<text x="348" y="312" text-anchor="middle" dominant-baseline="central" class="su" fill="#5F5E5A">classList.toggle — nessuna differenza rispetto a tutti gli step precedenti</text>
+
+<!-- Test box -->
+<rect x="24" y="334" width="310" height="64" rx="6" fill="#0c1810" stroke="#60c8a0" stroke-width="0.5"/>
+<text x="30" y="350" class="grn">Unit test in Node.js — NOVITA' di questo step:</text>
+<text x="30" y="366" class="code" fill="#60c8a0">var Model = require('../src/modules/model');</text>
+<text x="30" y="380" class="code" fill="#60c8a0">Model.toggleStep(3);</text>
+<text x="30" y="395" class="code" fill="#60c8a0">assert(Model.isStepActive(3) === true); // PASS</text>
+
+<!-- Injection box -->
+<rect x="354" y="334" width="318" height="64" rx="6" fill="#0c1810" stroke="#60c8a0" stroke-width="0.5"/>
+<text x="360" y="350" class="grn">Dependency injection — Audio sostituibile:</text>
+<text x="360" y="366" class="code" fill="#60c8a0">// produzione:  UI.init(require('./audio'))</text>
+<text x="360" y="380" class="code" fill="#60c8a0">// test:        UI.init(mockAudio)</text>
+<text x="360" y="395" class="code" fill="#888">// mockAudio = { trigger: function(){}, ... }</text>
+
+<!-- Limite -->
+<rect x="24" y="410" width="648" height="14" rx="4" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="348" y="420" text-anchor="middle" class="red">Limite invariato: render() O(n). Build step richiesto. Nessun hot reload nel 2013.</text>
+
+</svg>

@@ -1,0 +1,360 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   CSS — Style separated from HTML structure (as taught in the course)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Courier New', monospace;
+  color: #e0e0e0;
+}
+
+/* ── Page header ──────────────────────────────────────────────────────── */
+.page-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: #9ec5fe;
+  text-transform: uppercase;
+}
+
+.page-header p {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+
+/* ── Outer drum machine container ────────────────────────────────────── */
+/* Section 4.2 of document: #drum-machine */
+#drum-machine {
+  min-width: 800px;
+  width: 90%;
+  max-width: 1100px;
+  background-color: #3a3a3a;
+  border-radius: 12px;
+  padding: 20px 24px 24px;
+  display: flex;          /* display: flex for vertical stacking */
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px #555;
+}
+
+/* ── Controls row (BPM + icon) ───────────────────────────────────────── */
+#controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+#controls-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+/* BPM slider */
+#bpm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 4px;
+  background: #555;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+#bpm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #9ec5fe;
+  cursor: pointer;
+}
+
+#bpm-display {
+  font-size: 0.85rem;
+  color: #9ec5fe;
+  font-weight: bold;
+  min-width: 40px;
+}
+
+/* Play/Stop button */
+#play-stop {
+  background: #2a6a2a;
+  color: #90ee90;
+  border: 1px solid #3a8a3a;
+  border-radius: 6px;
+  padding: 5px 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#play-stop:hover { background: #3a8a3a; }
+#play-stop.playing { background: #6a2a2a; color: #ff9090; border-color: #8a3a3a; }
+
+/* Volume icon (FontAwesome fallback to emoji) */
+/* From the document: clicking this icon toggles mute */
+#icon {
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.2s;
+  user-select: none;
+  line-height: 1;
+}
+
+#icon.muted-icon {
+  color: #666;   /* CSS class toggled by JS render() — from document §6 */
+}
+
+/* Step counter display */
+#step-display {
+  font-size: 0.7rem;
+  color: #777;
+  letter-spacing: 0.05em;
+}
+
+/* ── Upper bar: 16 instrument channels ───────────────────────────────── */
+/* From document: #tunes contains 16 .tune divs each with .light .label .knob */
+#tunes {
+  width: 100%;
+  height: 155px;
+  background-color: #8a8e91;
+  border-radius: 6px;
+  display: inline-flex;           /* children lay out horizontally */
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 8px 10px;
+}
+
+/* One instrument channel (.tune) */
+.tune {
+  width: 50px;
+  height: 135px;
+  border-radius: 5px;
+  background-color: #4a3a3a;
+  display: flex;                   /* display: block equivalent — stack children */
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 6px 4px;
+}
+
+/* LED indicator — document: .light with .light-on / .light-off variants */
+.light {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #222;
+  border: 1px solid #444;
+  transition: background-color 0.05s, box-shadow 0.05s;
+  flex-shrink: 0;
+}
+
+.light-on {
+  background-color: #00ff88;
+  box-shadow: 0 0 8px 3px rgba(0, 255, 136, 0.6);
+}
+
+/* Text label — document: .label with text "TUNE" */
+.label {
+  font-family: 'Courier New', monospace;
+  font-size: 7px;
+  color: #bbbbbb;
+  text-align: center;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+/* Rotary knob — document: .knob containing .line */
+.knob {
+  position: relative;             /* parent for .line which is position:absolute */
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #555, #1a1a1a);
+  border: 1px solid #666;
+  cursor: grab;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+}
+
+.knob:hover {
+  border-color: #9ec5fe;
+}
+
+/* The line inside the knob — position:absolute inside position:relative parent */
+/* Document §3.5: classic relative+absolute positioning example */
+.line {
+  position: absolute;             /* positioned relative to .knob (nearest positioned ancestor) */
+  width: 2px;
+  height: 10px;
+  background-color: #ddd;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);    /* center horizontally */
+  border-radius: 1px;
+}
+
+/* ── Lower bar: 16 step buttons ─────────────────────────────────────── */
+/* From document: #bar (then renamed #lower-bar, kept as #bar in codepen) */
+#bar {
+  width: 100%;
+  height: 101px;
+  background-color: #8a8e91;
+  border-radius: 6px;
+  display: inline-flex;           /* document: "inside the bar we want things aligned" */
+  align-items: center;
+  padding: 8px 10px;
+  gap: 4px;
+}
+
+/* Step button — document: .step with color-specific class */
+/* Each div has TWO classes: .step (shape) + .color-step (color) */
+.step {
+  flex: 1;
+  height: 83px;
+  border-radius: 5px;
+  margin: 0;                       /* margin absorbed by gap */
+  position: relative;             /* so .dot inside can be position:absolute */
+  cursor: pointer;
+  transition: filter 0.08s;
+}
+
+.step:hover {
+  filter: brightness(1.25);
+}
+
+/* Color groups — from document §3.2 */
+.red-step    { background-color: #e84040; }
+.orange-step { background-color: #f0851a; }
+.yellow-step { background-color: #f0d020; }
+.white-step  { background-color: #e0e0d0; }
+
+/* Dot indicator — document: .dot inside each .step */
+/* position:absolute relative to .step (which has position:relative) */
+.dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;              /* makes it circular */
+  background-color: #662222;       /* dark maroon default */
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);     /* center horizontally */
+  transition: background-color 0.05s, box-shadow 0.05s;
+}
+
+/* ── States toggled by JavaScript classList ──────────────────────────── */
+/* From document §6.2: classes toggled by render() from model state */
+
+/* Active step (currently playing) — animated background highlight */
+.active-step {
+  filter: brightness(1.5) saturate(1.8) !important;
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -2px;
+}
+
+/* Clicked/selected dot — step is enabled by user */
+.dot.clicked {
+  background-color: #ff3333;
+  box-shadow: 0 0 8px 3px rgba(255, 60, 60, 0.7);
+}
+
+/* When active-step AND clicked — extra glow */
+.active-step .dot.clicked {
+  box-shadow: 0 0 12px 6px rgba(255, 200, 50, 0.9);
+  background-color: #ffee00;
+}
+
+/* Group separator lines (visual aid between color groups) */
+.step-separator {
+  width: 2px;
+  height: 60px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Oscilloscope canvas ─────────────────────────────────────────────── */
+/* Document §9: Canvas API for waveform visualisation */
+#oscilloscope-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.canvas-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #666;
+  text-transform: uppercase;
+  padding-left: 2px;
+}
+
+#oscilloscope {
+  width: 100%;
+  height: 60px;
+  background: #0d0d0d;
+  border-radius: 4px;
+  border: 1px solid #333;
+  display: block;
+}
+
+/* ── Status bar ──────────────────────────────────────────────────────── */
+#status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  color: #555;
+  letter-spacing: 0.08em;
+  padding: 0 2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #333;
+  display: inline-block;
+  margin-right: 5px;
+  transition: background 0.1s;
+}
+
+.status-dot.active {
+  background: #00ff88;
+  box-shadow: 0 0 4px rgba(0, 255, 136, 0.6);
+}

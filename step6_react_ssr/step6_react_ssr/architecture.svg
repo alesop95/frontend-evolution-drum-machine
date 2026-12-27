@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 560" role="img">
+<title>Step 6 — React SSR + Hydration: pipeline server-client con gap FCP/TTI</title>
+<desc>Architettura SSR. Il server esegue renderToString, produce HTML completo, lo invia al browser. Il browser mostra HTML subito (FCP veloce). Poi scarica il bundle JS, React esegue hydrateRoot che adotta l'HTML senza ricostruire il DOM. Il gap tra FCP e TTI è il costo dell'hydration.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#ff8080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text  { font-family: system-ui, sans-serif; }
+    .sm   { font-size: 11px; fill: #666; }
+    .sc   { font-size: 10px; fill: #888; letter-spacing: 0.08em; }
+    .ti   { font-size: 13px; font-weight: 600; }
+    .su   { font-size: 11px; }
+    .code { font-family: monospace; font-size: 10px; }
+    .red  { font-size: 11px; fill: #A32D2D; }
+    .grn  { font-size: 11px; fill: #085041; }
+  </style>
+</defs>
+
+<!-- Server side -->
+<text x="200" y="20" text-anchor="middle" class="sc" fill="#ff8080">SERVER (Node.js + Express)</text>
+<text x="680" y="20" text-anchor="middle" class="sc" fill="#6080a0">BROWSER (client)</text>
+<line x1="430" y1="14" x2="430" y2="520" stroke="#2e1414" stroke-width="0.8" stroke-dasharray="6 4"/>
+
+<!-- Express request handler -->
+<rect x="20" y="30" width="390" height="44" rx="6" fill="#220e0e" stroke="#ff8080" stroke-width="0.5"/>
+<text x="215" y="52" text-anchor="middle" dominant-baseline="central" class="ti" fill="#ff8080">Express — GET /</text>
+<text x="215" y="66" text-anchor="middle" dominant-baseline="central" class="code" fill="#a04040">ogni richiesta HTTP avvia un render React</text>
+
+<line x1="215" y1="74" x2="215" y2="90" stroke="#ff8080" stroke-width="1" marker-end="url(#ar)"/>
+
+<!-- renderToString -->
+<rect x="20" y="90" width="390" height="60" rx="6" fill="#220e0e" stroke="#ff8080" stroke-width="0.8"/>
+<text x="215" y="112" text-anchor="middle" dominant-baseline="central" class="ti" fill="#ff8080">renderToString(&lt;App ssrState={...}/&gt;)</text>
+<text x="215" y="130" text-anchor="middle" dominant-baseline="central" class="code" fill="#a04040">Esegue JSX in Node.js — NO window, NO AudioContext</text>
+<text x="215" y="144" text-anchor="middle" dominant-baseline="central" class="code" fill="#a04040">useEffect NON gira — solo markup serializzato</text>
+
+<line x1="215" y1="150" x2="215" y2="166" stroke="#ff8080" stroke-width="1" marker-end="url(#ar)"/>
+
+<!-- HTML prodotto -->
+<rect x="20" y="166" width="390" height="60" rx="6" fill="#150808" stroke="#602020" stroke-width="0.5"/>
+<text x="215" y="186" text-anchor="middle" dominant-baseline="central" class="ti" fill="#c06060">HTML completo prodotto</text>
+<text x="215" y="204" text-anchor="middle" dominant-baseline="central" class="code" fill="#804040">&lt;div class="drum-machine"&gt;...tutti gli step...&lt;/div&gt;</text>
+<text x="215" y="218" text-anchor="middle" dominant-baseline="central" class="code" fill="#804040">window.__SSR_STATE__ = {steps:[...], bpm:120}</text>
+
+<!-- Freccia server -> browser -->
+<line x1="410" y1="196" x2="458" y2="196" stroke="#ff8080" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="434" y="190" text-anchor="middle" class="sm" fill="#ff8080">HTTP</text>
+
+<!-- entry-server.jsx -->
+<rect x="20" y="246" width="390" height="44" rx="6" fill="#150808" stroke="#3a1a1a" stroke-width="0.5"/>
+<text x="215" y="264" text-anchor="middle" dominant-baseline="central" class="sc" fill="#602020">entry-server.jsx</text>
+<text x="215" y="278" text-anchor="middle" dominant-baseline="central" class="code" fill="#4a1a1a">import { renderToString } from 'react-dom/server'</text>
+
+<!-- Browser: HTML ricevuto -->
+<rect x="460" y="166" width="400" height="60" rx="6" fill="#0c1a2c" stroke="#4080c0" stroke-width="0.5"/>
+<text x="660" y="186" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">Browser riceve HTML</text>
+<text x="660" y="204" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">Mostra subito — FCP veloce</text>
+<text x="660" y="218" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">L'utente vede la drum machine prima di JS</text>
+
+<line x1="660" y1="226" x2="660" y2="242" stroke="#4080c0" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- Download bundle -->
+<rect x="460" y="242" width="400" height="44" rx="6" fill="#0c1a2c" stroke="#306080" stroke-width="0.5"/>
+<text x="660" y="260" text-anchor="middle" dominant-baseline="central" class="ti" fill="#4080c0">Download bundle.js (~150KB)</text>
+<text x="660" y="274" text-anchor="middle" dominant-baseline="central" class="code" fill="#305080">React + applicazione — avviene in background</text>
+
+<line x1="660" y1="286" x2="660" y2="302" stroke="#4080c0" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- hydrateRoot -->
+<rect x="460" y="302" width="400" height="68" rx="6" fill="#0c1a2c" stroke="#ff8080" stroke-width="0.8"/>
+<text x="660" y="324" text-anchor="middle" dominant-baseline="central" class="ti" fill="#ff8080">hydrateRoot(root, &lt;HydratedApp/&gt;)</text>
+<text x="660" y="342" text-anchor="middle" dominant-baseline="central" class="code" fill="#a06060">React confronta Virtual DOM con HTML esistente</text>
+<text x="660" y="356" text-anchor="middle" dominant-baseline="central" class="code" fill="#a06060">Se coincidono: aggiunge SOLO event listener</text>
+<text x="660" y="370" text-anchor="middle" dominant-baseline="central" class="code" fill="#a06060">Nessun nodo DOM viene ricostruito — TTI</text>
+
+<!-- entry-client.jsx -->
+<rect x="460" y="386" width="400" height="44" rx="6" fill="#0a1520" stroke="#1a2d3f" stroke-width="0.5"/>
+<text x="660" y="404" text-anchor="middle" dominant-baseline="central" class="sc" fill="#305080">entry-client.jsx</text>
+<text x="660" y="418" text-anchor="middle" dominant-baseline="central" class="code" fill="#2a4060">import { hydrateRoot } from 'react-dom/client'</text>
+
+<!-- Timeline FCP vs TTI -->
+<rect x="20" y="446" width="860" height="58" rx="8" fill="#0c0808" stroke="#2e1414" stroke-width="0.5"/>
+<text x="30" y="464" class="sc" fill="#602020">TIMELINE METRICHE — differenza chiave rispetto a CSR</text>
+<text x="30" y="482" class="code" fill="#ff8080">FCP (First Contentful Paint): immediato — il server ha inviato HTML con contenuto reale</text>
+<text x="30" y="496" class="code" fill="#a04040">TTI (Time To Interactive): FCP + tempo download bundle + tempo hydrateRoot()</text>
+<text x="30" y="510" class="code" fill="#604040">Gap FCP-TTI: l'utente vede UI ma non puo' interagire — bottoni visibili ma non cliccabili</text>
+
+<!-- Hydration mismatch warning -->
+<rect x="20" y="516" width="860" height="30" rx="6" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="26" y="528" class="red">Hydration mismatch: se l'HTML del server diverge dal Virtual DOM del client, React fa repair silenzioso in produzione.</text>
+<text x="26" y="540" class="red">Causa tipica: Date(), Math.random(), o stato che differisce tra server e client al primo render.</text>
+
+</svg>

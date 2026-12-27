@@ -1,0 +1,19 @@
+{
+  "name": "drum-machine-react-csr",
+  "version": "1.0.0",
+  "description": "Drum machine — Step 5: React CSR con Virtual DOM e Hooks (2016-2019)",
+  "type": "module",
+  "scripts": {
+    "dev":   "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react":     "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite":                 "^5.4.0"
+  }
+}

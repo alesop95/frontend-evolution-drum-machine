@@ -1,0 +1,15 @@
+{
+  "name": "drum-machine-rsc-streaming",
+  "version": "1.0.0",
+  "description": "Drum machine — Step 8: React Server Components + Streaming (2023–2026)",
+  "scripts": {
+    "dev":   "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next":      "^14.2.5",
+    "react":     "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

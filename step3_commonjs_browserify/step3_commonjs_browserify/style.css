@@ -1,0 +1,157 @@
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0c1018;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  color: #b8c0cc;
+  padding: 24px;
+}
+
+.page-header { text-align: center; margin-bottom: 28px; }
+.page-header h1 {
+  font-size: 1.1rem; letter-spacing: 0.3em;
+  color: #60c8a0; text-transform: uppercase; font-weight: 400;
+}
+.page-header .epoch { font-size: 0.7rem; color: #3a4050; margin-top: 5px; letter-spacing: 0.15em; }
+
+#drum-machine {
+  width: 100%; max-width: 860px;
+  background: #141820; border: 1px solid #202830;
+  border-radius: 10px; padding: 18px 20px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────────── */
+#controls { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+#controls-left { display: flex; align-items: center; gap: 14px; }
+.ctrl-label { font-size: 0.65rem; letter-spacing: 0.12em; color: #3a4050; text-transform: uppercase; }
+
+#bpm-range {
+  -webkit-appearance: none; appearance: none;
+  width: 110px; height: 3px; background: #202830; border-radius: 2px; outline: none; cursor: pointer;
+}
+#bpm-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #60c8a0; cursor: pointer;
+}
+#bpm-val { font-size: 0.8rem; color: #60c8a0; min-width: 36px; }
+
+#play-btn {
+  background: #102018; color: #60c8a0; border: 1px solid #204030;
+  border-radius: 5px; padding: 4px 14px;
+  font-family: 'Courier New', monospace; font-size: 0.75rem; letter-spacing: 0.1em; cursor: pointer; transition: background 0.15s;
+}
+#play-btn:hover { background: #182c22; }
+#play-btn.playing { background: #201010; color: #e07070; border-color: #402020; }
+
+#mute-btn { font-size: 1.4rem; cursor: pointer; color: #607080; user-select: none; transition: color 0.2s; line-height: 1; background: none; border: none; }
+#mute-btn.muted { color: #2a3040; }
+#step-display { font-size: 0.65rem; color: #2a3040; letter-spacing: 0.05em; min-width: 60px; text-align: right; }
+
+/* ── Tunes ──────────────────────────────────────────────────────────────────── */
+#tunes {
+  display: flex; justify-content: space-evenly; align-items: center;
+  background: #0e1218; border-radius: 6px; padding: 8px 10px; height: 140px; border: 1px solid #1a2028;
+}
+.tune { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 46px; }
+.light { width: 10px; height: 10px; border-radius: 50%; background: #141820; border: 1px solid #202830; transition: background 0.04s, box-shadow 0.04s; flex-shrink: 0; }
+.light.on { background: #60c8a0; box-shadow: 0 0 6px rgba(96,200,160,0.5); }
+.tune-label { font-size: 6.5px; color: #2a3848; letter-spacing: 0.05em; text-align: center; flex-shrink: 0; text-transform: uppercase; cursor: pointer; transition: color 0.15s; border-bottom: 1px solid transparent; }
+.tune-label:hover { color: #60c8a0; border-bottom-color: #60c8a0; }
+.tune-label.selected { color: #60c8a0; }
+.knob { position: relative; width: 26px; height: 26px; border-radius: 50%; background: #080c10; border: 1px solid #1a2028; cursor: grab; flex-shrink: 0; }
+.knob-line { position: absolute; width: 1.5px; height: 9px; background: #3a4858; top: 3px; left: 50%; transform: translateX(-50%); border-radius: 1px; transition: background 0.15s; }
+.knob:hover .knob-line { background: #60c8a0; }
+
+/* ── Bar ────────────────────────────────────────────────────────────────────── */
+#bar {
+  display: flex; align-items: center; background: #0e1218;
+  border-radius: 6px; padding: 8px 10px; height: 100px; gap: 3px; border: 1px solid #1a2028;
+}
+.step { flex: 1; height: 82px; border-radius: 4px; position: relative; cursor: pointer; transition: filter 0.08s; }
+.step:hover { filter: brightness(1.2); }
+.step.g0 { background: #a03030; }
+.step.g1 { background: #b06020; }
+.step.g2 { background: #a09018; }
+.step.g3 { background: #909898; }
+.dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #401818; top: 11%; left: 50%; transform: translateX(-50%); transition: background 0.05s, box-shadow 0.05s; }
+.step.active { filter: brightness(1.6) saturate(1.8); outline: 1px solid rgba(255,255,255,0.4); }
+.dot.on { background: #ff5533; box-shadow: 0 0 6px rgba(255,85,51,0.7); }
+.step.active .dot.on { background: #ffe060; box-shadow: 0 0 10px rgba(255,224,96,0.8); }
+.sep { width: 1px; height: 56px; background: #1a2028; flex-shrink: 0; }
+
+/* ── Oscilloscope ───────────────────────────────────────────────────────────── */
+#osc-wrap { display: flex; flex-direction: column; gap: 3px; }
+.osc-label { font-size: 0.6rem; letter-spacing: 0.15em; color: #202830; text-transform: uppercase; padding-left: 2px; }
+#oscilloscope { width: 100%; height: 52px; background: #080c10; border-radius: 4px; border: 1px solid #141820; display: block; }
+
+/* ── Status ─────────────────────────────────────────────────────────────────── */
+#status { display: flex; justify-content: space-between; font-size: 0.6rem; color: #202830; letter-spacing: 0.07em; padding: 0 2px; }
+.status-led { width: 5px; height: 5px; border-radius: 50%; background: #141820; display: inline-block; margin-right: 4px; vertical-align: middle; transition: background 0.1s; }
+.status-led.active { background: #60c8a0; box-shadow: 0 0 4px rgba(96,200,160,0.5); }
+
+/* ── Info panel ─────────────────────────────────────────────────────────────── */
+#info-panel { margin-top: 18px; max-width: 860px; width: 100%; border: 1px solid #202830; border-radius: 8px; padding: 14px 18px; font-size: 0.7rem; color: #3a4858; line-height: 1.7; }
+#info-panel .info-title { font-size: 0.65rem; letter-spacing: 0.2em; color: #60c8a0; text-transform: uppercase; margin-bottom: 6px; }
+#info-panel code { color: #80a090; background: #0e1218; padding: 1px 4px; border-radius: 3px; font-size: 0.68rem; }
+
+/* ── ASPETTO COMUNE ───────────────────────────────────────────────────────────────────────────────
+   Blocco aggiunto dal corso, uguale nelle tappe 1-8: colori e tasti della tappa 0, perché da una tappa
+   all'altra cambi il codice e non la drum machine. Le regole originali sono qui sopra, intatte:
+   togliendo questo blocco si rivedono le tinte di partenza.
+   ─────────────────────────────────────────────────────────────────────────────────────────────── */
+body { background: #1a1a2e; color: #e0e0e0; }
+/* React disegna dentro #root, che deve lasciare al pannello la larghezza della pagina. */
+#root { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.page-header h1 { font-size: 1.4rem; letter-spacing: 0.2em; color: #9ec5fe; }
+.page-header .epoch { font-size: 0.75rem; letter-spacing: 0.1em; color: #888; }
+:is(#drum-machine, .drum-machine) {
+  max-width: 1100px; background: #3a3a3a; border: 0; border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px #555;
+}
+.ctrl-label { color: #aaa; }
+:is(#bpm-range, .bpm-range) { background: #555; }
+:is(#bpm-range, .bpm-range)::-webkit-slider-thumb { background: #9ec5fe; }
+:is(#bpm-val, .bpm-val) { color: #9ec5fe; font-weight: bold; }
+:is(#play-btn, .play-btn) { background: #2a6a2a; color: #90ee90; border-color: #3a8a3a; }
+:is(#play-btn, .play-btn):hover { background: #3a8a3a; }
+:is(#play-btn, .play-btn).playing { background: #6a2a2a; color: #ff9090; border-color: #8a3a3a; }
+:is(#mute-btn, .mute-btn) { color: #ccc; }
+:is(#mute-btn, .mute-btn).muted { color: #666; }
+:is(#step-display, .step-display) { color: #aaa; }
+:is(#tunes, .tunes) { background: #8a8e91; border: 0; }
+.tune { min-width: 50px; height: 100%; padding: 6px 4px; border-radius: 5px; background: #4a3a3a; }
+:is(.light, .led) { width: 14px; height: 14px; background: #222; border-color: #444; }
+:is(.light, .led).on { background: #00ff88; box-shadow: 0 0 8px 3px rgba(0, 255, 136, 0.6); }
+.tune-label, .tune-label.clickable { color: #bbb; }
+.tune-label:is(:hover, .selected), .tune-label.clickable:is(:hover, .selected) { color: #9ec5fe; border-bottom-color: #9ec5fe; }
+.knob { width: 28px; height: 28px; background: radial-gradient(circle at 35% 35%, #555, #1a1a1a); border-color: #666; }
+.knob-line, .knob:hover .knob-line { background: #ddd; }
+:is(#bar, .bar) { background: #8a8e91; border: 0; }
+/* Nelle tappe 6-8 ogni tasto sta dentro uno <span>, che lo toglierebbe dalla fila. */
+:is(#bar, .bar) > span { display: contents; }
+.step.g0 { background: #e84040; }
+.step.g1 { background: #f0851a; }
+.step.g2 { background: #f0d020; }
+.step.g3 { background: #e0e0d0; }
+.dot { width: 13px; height: 13px; background: #662222; }
+.dot.on { background: #ff3333; box-shadow: 0 0 8px 3px rgba(255, 60, 60, 0.7); }
+.step.active { filter: brightness(1.5) saturate(1.8); outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: -2px; }
+.step.active .dot.on { background: #ffee00; box-shadow: 0 0 12px 6px rgba(255, 200, 50, 0.9); }
+.sep { background: rgba(0, 0, 0, 0.2); }
+.osc-label { color: #aaa; }
+:is(#oscilloscope, .oscilloscope) { background: #0d0d0d; border-color: #333; }
+:is(#status, .status) { color: #aaa; }
+.status-led { background: #222; }
+.status-led.active { background: #00ff88; box-shadow: 0 0 4px rgba(0, 255, 136, 0.6); }
+:is(#info-panel, .info-panel) { color: #aaa; border-color: #555; }
+:is(#info-panel, .info-panel) :is(.info-title, code, strong) { color: #9ec5fe; }
+:is(#info-panel, .info-panel) code { background: #0d0d0d; }
+.build-badge { color: #aaa; background: transparent; border-color: #555; }
+.preset-btn { color: #e0e0e0; background: #2a2a2a; border-color: #999; }
+.preset-btn:hover { color: #9ec5fe; background: #4a4a4a; border-color: #9ec5fe; }

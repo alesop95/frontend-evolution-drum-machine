@@ -1,0 +1,28 @@
+/*
+ * I colori della drum machine, presi da step0_vanilla/style.css: l'aspetto è quello della tappa 0 e non
+ * cambia con la tecnologia. Là ogni valore era scritto dentro la regola che lo usa; qui ha un nome.
+ */
+:root {
+  --sfondo: #1a1a2e;         /* pagina */
+  --pannello: #3a3a3a;       /* corpo della macchina */
+  --profilo: #555;           /* filo attorno al corpo */
+  --barra: #8a8e91;          /* piano su cui poggiano i tasti */
+  --canale: #4a3a3a;         /* fascia di uno strumento */
+  --fondo-onda: #0d0d0d;     /* schermo dell'oscilloscopio */
+
+  --testo: #e0e0e0;
+  --testo-tenue: #aaa;       /* note ed etichette */
+  --celeste: #9ec5fe;        /* titolo, valori, cursori */
+  --verde: #00ff88;          /* spia accesa e forma d'onda */
+
+  --battito-1: #e84040;
+  --battito-2: #f0851a;
+  --battito-3: #f0d020;
+  --battito-4: #e0e0d0;
+
+  --punto-spento: #5a1e1e;   /* #662222 nella tappa 0: sul tasto rosso si fermava a 2,88:1 */
+  --punto-acceso: #ff3333;
+  --punto-suona: #ffee00;    /* acceso, mentre la testina ci passa sopra */
+
+  --carattere: 'Courier New', monospace;
+}

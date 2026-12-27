@@ -1,0 +1,407 @@
+/* ── Reset e base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #111318;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  color: #c8c5bc;
+  padding: 24px;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.page-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  color: #7eb8f7;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.page-header .epoch {
+  font-size: 0.7rem;
+  color: #555;
+  margin-top: 5px;
+  letter-spacing: 0.15em;
+}
+
+/* ── Macchina ───────────────────────────────────────────────────────────────── */
+#drum-machine {
+  width: 100%;
+  max-width: 860px;
+  background: #1e2128;
+  border: 1px solid #2e3138;
+  border-radius: 10px;
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Barra controlli ────────────────────────────────────────────────────────── */
+#controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+#controls-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ctrl-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: #555;
+  text-transform: uppercase;
+}
+
+#bpm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+#bpm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7eb8f7;
+  cursor: pointer;
+}
+
+#bpm-val {
+  font-size: 0.8rem;
+  color: #7eb8f7;
+  min-width: 36px;
+}
+
+#play-btn {
+  background: #1a3020;
+  color: #6ecf8a;
+  border: 1px solid #2a5030;
+  border-radius: 5px;
+  padding: 4px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#play-btn:hover { background: #233d2a; }
+#play-btn.playing { background: #3a1a1a; color: #ef8888; border-color: #5a2a2a; }
+
+#mute-btn {
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #888;
+  user-select: none;
+  transition: color 0.2s;
+  line-height: 1;
+  background: none;
+  border: none;
+}
+
+#mute-btn.muted { color: #444; }
+
+#step-display {
+  font-size: 0.65rem;
+  color: #444;
+  letter-spacing: 0.05em;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ── Canali strumentali ─────────────────────────────────────────────────────── */
+#tunes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background: #171a1f;
+  border-radius: 6px;
+  padding: 8px 10px;
+  height: 140px;
+  border: 1px solid #2a2d33;
+}
+
+.tune {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 46px;
+}
+
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1c1f25;
+  border: 1px solid #2e3138;
+  transition: background 0.04s, box-shadow 0.04s;
+  flex-shrink: 0;
+}
+
+.light.on {
+  background: #4aff88;
+  box-shadow: 0 0 6px rgba(74, 255, 136, 0.5);
+}
+
+.tune-label {
+  font-size: 6.5px;
+  color: #445;
+  letter-spacing: 0.05em;
+  text-align: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+/* Nomi strumenti cliccabili per cambiare il suono */
+.tune-label.clickable {
+  cursor: pointer;
+  color: #5a6a7a;
+  transition: color 0.15s;
+  border-bottom: 1px solid transparent;
+}
+
+.tune-label.clickable:hover {
+  color: #7eb8f7;
+  border-bottom-color: #7eb8f7;
+}
+
+.tune-label.clickable.selected {
+  color: #7eb8f7;
+}
+
+.knob {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0e1015;
+  border: 1px solid #2a2d33;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.knob-line {
+  position: absolute;
+  width: 1.5px;
+  height: 9px;
+  background: #555;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  transition: background 0.15s;
+}
+
+.knob:hover .knob-line { background: #7eb8f7; }
+
+/* ── Step buttons ───────────────────────────────────────────────────────────── */
+#bar {
+  display: flex;
+  align-items: center;
+  background: #171a1f;
+  border-radius: 6px;
+  padding: 8px 10px;
+  height: 100px;
+  gap: 3px;
+  border: 1px solid #2a2d33;
+}
+
+.step {
+  flex: 1;
+  height: 82px;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.08s;
+}
+
+.step:hover { filter: brightness(1.2); }
+
+/* Quattro gruppi cromatici — identici alla versione vanilla */
+.step.g0 { background: #c83030; }
+.step.g1 { background: #d07010; }
+.step.g2 { background: #c8b020; }
+.step.g3 { background: #c0bfb0; }
+
+.dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #5a1818;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background 0.05s, box-shadow 0.05s;
+}
+
+/* Classi di stato: applicate da render() */
+.step.active { filter: brightness(1.6) saturate(1.8); outline: 1px solid rgba(255,255,255,0.4); }
+.dot.on      { background: #ff4444; box-shadow: 0 0 6px rgba(255,80,80,0.7); }
+.step.active .dot.on { background: #ffee44; box-shadow: 0 0 10px rgba(255,240,60,0.8); }
+
+/* Separatori tra gruppi */
+.sep {
+  width: 1px;
+  height: 56px;
+  background: #2a2d33;
+  flex-shrink: 0;
+}
+
+/* ── Oscilloscopio ──────────────────────────────────────────────────────────── */
+#osc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.osc-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: #333;
+  text-transform: uppercase;
+  padding-left: 2px;
+}
+
+#oscilloscope {
+  width: 100%;
+  height: 52px;
+  background: #0c0e12;
+  border-radius: 4px;
+  border: 1px solid #1e2128;
+  display: block;
+}
+
+/* ── Barra di stato ─────────────────────────────────────────────────────────── */
+#status {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: #333;
+  letter-spacing: 0.07em;
+  padding: 0 2px;
+}
+
+.status-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1c1f25;
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+  transition: background 0.1s;
+}
+
+.status-led.active {
+  background: #4aff88;
+  box-shadow: 0 0 4px rgba(74,255,136,0.5);
+}
+
+/* ── Panel informativo (nuovo nella versione Module Pattern) ─────────────────── */
+#info-panel {
+  margin-top: 18px;
+  max-width: 860px;
+  width: 100%;
+  border: 1px solid #2e3138;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 0.7rem;
+  color: #556;
+  line-height: 1.7;
+}
+
+#info-panel .info-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: #7eb8f7;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#info-panel code {
+  color: #aaa;
+  background: #1a1d22;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+}
+
+/* ── ASPETTO COMUNE ───────────────────────────────────────────────────────────────────────────────
+   Blocco aggiunto dal corso, uguale nelle tappe 1-8: colori e tasti della tappa 0, perché da una tappa
+   all'altra cambi il codice e non la drum machine. Le regole originali sono qui sopra, intatte:
+   togliendo questo blocco si rivedono le tinte di partenza.
+   ─────────────────────────────────────────────────────────────────────────────────────────────── */
+body { background: #1a1a2e; color: #e0e0e0; }
+/* React disegna dentro #root, che deve lasciare al pannello la larghezza della pagina. */
+#root { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.page-header h1 { font-size: 1.4rem; letter-spacing: 0.2em; color: #9ec5fe; }
+.page-header .epoch { font-size: 0.75rem; letter-spacing: 0.1em; color: #888; }
+:is(#drum-machine, .drum-machine) {
+  max-width: 1100px; background: #3a3a3a; border: 0; border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px #555;
+}
+.ctrl-label { color: #aaa; }
+:is(#bpm-range, .bpm-range) { background: #555; }
+:is(#bpm-range, .bpm-range)::-webkit-slider-thumb { background: #9ec5fe; }
+:is(#bpm-val, .bpm-val) { color: #9ec5fe; font-weight: bold; }
+:is(#play-btn, .play-btn) { background: #2a6a2a; color: #90ee90; border-color: #3a8a3a; }
+:is(#play-btn, .play-btn):hover { background: #3a8a3a; }
+:is(#play-btn, .play-btn).playing { background: #6a2a2a; color: #ff9090; border-color: #8a3a3a; }
+:is(#mute-btn, .mute-btn) { color: #ccc; }
+:is(#mute-btn, .mute-btn).muted { color: #666; }
+:is(#step-display, .step-display) { color: #aaa; }
+:is(#tunes, .tunes) { background: #8a8e91; border: 0; }
+.tune { min-width: 50px; height: 100%; padding: 6px 4px; border-radius: 5px; background: #4a3a3a; }
+:is(.light, .led) { width: 14px; height: 14px; background: #222; border-color: #444; }
+:is(.light, .led).on { background: #00ff88; box-shadow: 0 0 8px 3px rgba(0, 255, 136, 0.6); }
+.tune-label, .tune-label.clickable { color: #bbb; }
+.tune-label:is(:hover, .selected), .tune-label.clickable:is(:hover, .selected) { color: #9ec5fe; border-bottom-color: #9ec5fe; }
+.knob { width: 28px; height: 28px; background: radial-gradient(circle at 35% 35%, #555, #1a1a1a); border-color: #666; }
+.knob-line, .knob:hover .knob-line { background: #ddd; }
+:is(#bar, .bar) { background: #8a8e91; border: 0; }
+/* Nelle tappe 6-8 ogni tasto sta dentro uno <span>, che lo toglierebbe dalla fila. */
+:is(#bar, .bar) > span { display: contents; }
+.step.g0 { background: #e84040; }
+.step.g1 { background: #f0851a; }
+.step.g2 { background: #f0d020; }
+.step.g3 { background: #e0e0d0; }
+.dot { width: 13px; height: 13px; background: #662222; }
+.dot.on { background: #ff3333; box-shadow: 0 0 8px 3px rgba(255, 60, 60, 0.7); }
+.step.active { filter: brightness(1.5) saturate(1.8); outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: -2px; }
+.step.active .dot.on { background: #ffee00; box-shadow: 0 0 12px 6px rgba(255, 200, 50, 0.9); }
+.sep { background: rgba(0, 0, 0, 0.2); }
+.osc-label { color: #aaa; }
+:is(#oscilloscope, .oscilloscope) { background: #0d0d0d; border-color: #333; }
+:is(#status, .status) { color: #aaa; }
+.status-led { background: #222; }
+.status-led.active { background: #00ff88; box-shadow: 0 0 4px rgba(0, 255, 136, 0.6); }
+:is(#info-panel, .info-panel) { color: #aaa; border-color: #555; }
+:is(#info-panel, .info-panel) :is(.info-title, code, strong) { color: #9ec5fe; }
+:is(#info-panel, .info-panel) code { background: #0d0d0d; }
+.build-badge { color: #aaa; background: transparent; border-color: #555; }
+.preset-btn { color: #e0e0e0; background: #2a2a2a; border-color: #999; }
+.preset-btn:hover { color: #9ec5fe; background: #4a4a4a; border-color: #9ec5fe; }

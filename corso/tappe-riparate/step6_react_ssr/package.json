@@ -1,0 +1,22 @@
+{
+  "name": "drum-machine-react-ssr",
+  "version": "1.0.0",
+  "description": "Drum machine — Step 6: React SSR + Hydration (2017–2020)",
+  "type": "module",
+  "scripts": {
+    "dev":     "node server/dev-server.js",
+    "build":   "npm run build:client && npm run build:server",
+    "build:client": "vite build --outDir dist/client",
+    "build:server": "vite build --outDir dist/server --ssr src/entry-server.jsx",
+    "preview": "node server/prod-server.js"
+  },
+  "dependencies": {
+    "express":        "^4.19.2",
+    "react":          "^18.3.1",
+    "react-dom":      "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite":                 "^5.4.0"
+  }
+}

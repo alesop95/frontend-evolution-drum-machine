@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — React SSR + Hydration (2017–2020)</title>
+<!--
+  Questo template è diverso da Step 5.
+  NON è una shell vuota: contiene placeholder che il server
+  sostituisce con HTML React pre-renderizzato.
+
+    ssr-outlet   → rimpiazzato con renderToString(<App/>)
+    ssr-state    → rimpiazzato con window.__SSR_STATE__={...}
+
+  Il browser riceve questo file già compilato con HTML reale.
+  Il crawler dei motori di ricerca vede contenuto reale (SEO OK).
+  L'utente vede la drum machine PRIMA che JavaScript sia scaricato.
+-->
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="root"><!--ssr-outlet--></div>
+  <!--ssr-state-->
+  <script type="module" src="/src/entry-client.jsx"></script>
+</body>
+</html>

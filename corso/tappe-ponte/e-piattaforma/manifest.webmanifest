@@ -1,0 +1,11 @@
+{
+  "name": "Drum Machine",
+  "short_name": "Drum Machine",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "icons": [{ "src": "icona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

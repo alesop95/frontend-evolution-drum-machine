@@ -1,0 +1,53 @@
+/*
+ * Aggiunte a style.css, che resta quello della tappa 0.
+ *
+ * Le regole fuori da ogni livello vincono su quelle dentro un livello. Quindi "nativo" batte lo stile
+ * predefinito dei bottoni ma cede a style.css senza gare di specificità. Con !important l'ordine si
+ * rovescia: è ciò che serve al contorno del focus, perché style.css lo toglie (#bpm-range) o lo usa
+ * per altro (.active-step).
+ */
+@layer nativo, accesso;
+
+@layer nativo {
+  /* Serve a chi naviga per regioni; nella tappa 0 non c'era, quindi non deve entrare nel layout. */
+  main { display: contents; }
+
+  drum-machine {
+    /* Nella tappa 0 passi e icona non erano bottoni: qui lo sono, e ne perdono solo l'aspetto. */
+    & .step,
+    & #icon {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: inherit;
+    }
+
+    & .knob {
+      touch-action: none;   /* il trascinamento gira la manopola, non scorre la pagina */
+      user-select: none;
+    }
+  }
+}
+
+@layer accesso {
+  /* Due anelli, chiaro e scuro: almeno uno contrasta con ogni colore di tasto e di sfondo. */
+  drum-machine :focus-visible {
+    outline: 2px solid #ffffff !important;
+    outline-offset: 0 !important;
+    box-shadow: 0 0 0 4px #1a1a2e !important;
+  }
+}
+
+/* Fuori dai livelli di proposito: in "nativo" i suoi margini cederebbero a * { margin: 0; padding: 0 }. */
+#avviso:not([hidden]),
+noscript {
+  max-width: 640px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid #9ec5fe;
+  border-radius: 6px;
+  line-height: 1.6;
+}

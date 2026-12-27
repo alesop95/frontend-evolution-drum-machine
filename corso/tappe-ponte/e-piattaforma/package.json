@@ -1,0 +1,12 @@
+{
+  "name": "drum-machine-piattaforma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drum machine - Ponte E: HTML, CSS e JavaScript senza librerie e senza build (2026)",
+  "type": "module",
+  "imports": { "#macchina/*": "./js/*" },
+  "scripts": {
+    "avvia": "node servi.mjs",
+    "prove": "node --test"
+  }
+}

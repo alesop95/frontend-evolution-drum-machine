@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Drum Machine - Backbone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <p>ACTM Course — Classic Frontend &nbsp;|&nbsp; HTML · CSS · JavaScript</p>
+</header>
+
+<div id="drum-machine">
+
+  <div id="controls">
+    <div id="controls-left">
+      <span id="icon" title="Toggle mute">🔊</span>
+      <button id="play-stop">▶ PLAY</button>
+      <span class="control-label">BPM</span>
+      <input type="range" id="bpm-range" min="60" max="200" step="1" value="120">
+      <span id="bpm-display">120</span>
+    </div>
+    <span id="step-display">STEP —</span>
+  </div>
+
+  <div id="tunes"></div>
+  <div id="bar"></div>
+
+  <div id="oscilloscope-container">
+    <span class="canvas-label">Oscilloscope</span>
+    <canvas id="oscilloscope"></canvas>
+  </div>
+
+  <div id="status-bar">
+    <span><span class="status-dot" id="audio-dot"></span>Web Audio API</span>
+    <span id="status-text">Click PLAY to start</span>
+    <span>ACTM · Backbone · Underscore · jQuery</span>
+  </div>
+
+</div>
+
+<!-- Un tipo sconosciuto al browser: il contenuto resta testo finché _.template non lo compila. -->
+<script type="text/template" id="modello-canale">
+  <div class="light tune-element" tune-index="<%- indice %>"></div>
+  <div class="label tune-element"><%- nome %></div>
+  <div class="knob tune-element" tune-index="<%- indice %>"><div class="line tune-element"></div></div>
+</script>
+<script type="text/template" id="modello-passo">
+  <div class="dot"></div>
+</script>
+
+<!-- L'ordine conta: ogni file usa i globali creati da quelli che lo precedono. -->
+<script src="librerie/jquery.min.js"></script>
+<script src="librerie/underscore-min.js"></script>
+<script src="librerie/backbone-min.js"></script>
+<script src="js/modelli.js"></script>
+<script src="js/orologio.js"></script>
+<script src="js/suoni.js"></script>
+<script src="js/viste.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

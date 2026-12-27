@@ -1,0 +1,187 @@
+/* L'aspetto della tappa 0, portato su sei tracce e reso usabile da tastiera, dito e schermo stretto. */
+:root {
+  --cella: 2.25rem;
+  --spazio: 0.25rem;
+  /* Bordo dei comandi: il #555 originale ha contrasto 1,5:1 sul pannello, sotto il 3:1 richiesto. */
+  --bordo-comando: #999;
+  --errore: #ff9090;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 1rem/1.5 var(--carattere); color: var(--testo); background: var(--sfondo); }
+h1 { font-size: 1.4rem; margin: 0 0 0.25rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--celeste); overflow-wrap: anywhere; }
+h2 { font-size: 0.8rem; margin: 0 0 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--testo-tenue); }
+p { margin: 0; }
+a { color: var(--celeste); }
+.nota { font-size: 0.8rem; color: var(--testo-tenue); }
+
+.pagina { max-width: 68.75rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1.5rem; }
+.pagina > * { min-width: 0; }
+.testata { text-align: center; }
+.testata p { font-size: 0.8rem; letter-spacing: 0.05em; color: var(--testo-tenue); }
+.macchina {
+  display: grid; gap: 1rem; padding: 1.25rem 1.5rem 1.5rem; border-radius: 12px; background: var(--pannello);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--profilo);
+}
+.macchina > * { min-width: 0; }
+
+button {
+  font: inherit; font-size: 0.8rem; letter-spacing: 0.05em; color: var(--testo); background: #2a2a2a;
+  border: 1px solid var(--bordo-comando); border-radius: 6px; min-height: 2.25rem; padding: 0 0.875rem; cursor: pointer;
+}
+button:hover:not(:disabled, [aria-disabled='true']) { background: #4a4a4a; }
+button:is(:disabled, [aria-disabled='true']) { color: var(--testo-tenue); border-style: dashed; cursor: not-allowed; }
+.primario { min-width: 6.5rem; letter-spacing: 0.1em; text-transform: uppercase; color: #90ee90; background: #2a6a2a; border-color: #90ee90; }
+.primario:hover:not(:disabled) { background: #1f571f; }
+.primario[data-attivo='true'] { color: #ff9090; background: #6a2a2a; border-color: #ff9090; }
+.primario[data-attivo='true']:hover { background: #572020; }
+/* Un anello bianco fra due scuri: si vede sul pannello, sulla barra e su tutti e quattro i colori dei tasti. */
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 2px #111, 0 0 0 6px #111; }
+
+input[type='range'] { appearance: none; height: 1.5rem; margin: 0; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--bordo-comando); }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--bordo-comando); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--celeste); }
+input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--celeste); }
+
+.trasporto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.gruppo { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cursore { display: flex; align-items: center; gap: 0.75rem; }
+.cursore label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--testo-tenue); }
+.cursore input { width: 7.5rem; }
+.cursore output { min-width: 4.5rem; font-weight: 700; color: var(--celeste); }
+.errore { color: var(--errore); border-left: 3px solid var(--errore); padding-left: 0.75rem; }
+
+/*
+ * La sequenza non si può restringere senza rendere i passi impossibili da toccare: scorre. Il margine
+ * di scorrimento toglie dall'area visibile la colonna fissa dei comandi, che coprirebbe il passo col focus.
+ */
+.scorrevole { overflow-x: auto; margin-top: 0.75rem; border-radius: 6px; background: var(--barra); scroll-padding-left: 15.5rem; }
+.griglia {
+  position: relative; display: grid; min-width: max-content; padding: 0.5rem;
+  grid-template-columns: 14.5rem repeat(16, minmax(var(--cella), 1fr)); gap: var(--spazio);
+}
+.riga { display: contents; }
+.comandi {
+  position: sticky; left: 0; z-index: 3; padding: 0 0.5rem; border-radius: 5px; background: var(--canale);
+  display: grid; grid-template-columns: 0.875rem 3.5rem 2rem 1.75rem 1fr; align-items: center; gap: 0.375rem;
+}
+.spia { width: 0.875rem; height: 0.875rem; border: 1px solid #444; border-radius: 50%; background: #222; }
+.nome { font-size: 0.75rem; }
+.muto { min-height: 2rem; padding: 0; }
+:is(.muto, .uscita button)[aria-pressed='true'], :is(.muto, .uscita button)[aria-pressed='true']:hover { color: #111; background: var(--celeste); border-color: var(--celeste); }
+.manopola {
+  position: relative; width: 1.75rem; height: 1.75rem; border: 1px solid #666; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #555, #1a1a1a);
+}
+.manopola::before { content: ''; position: absolute; top: 3px; left: calc(50% - 1px); width: 2px; height: 10px; border-radius: 1px; background: #ddd; }
+.comandi input { width: 100%; min-width: 0; }
+
+/* Quattro colori, uno per battito: si contano i passi a colpo d'occhio, come nella tappa 0. */
+.passo { position: relative; z-index: 1; min-height: 0; height: 3.5rem; padding: 0; border: 0; border-radius: 5px; background: var(--battito-1); }
+.passo[data-passo='4'], .passo[data-passo='5'], .passo[data-passo='6'], .passo[data-passo='7'] { background: var(--battito-2); }
+.passo[data-passo='8'], .passo[data-passo='9'], .passo[data-passo='10'], .passo[data-passo='11'] { background: var(--battito-3); }
+.passo[data-passo='12'], .passo[data-passo='13'], .passo[data-passo='14'], .passo[data-passo='15'] { background: var(--battito-4); }
+.passo:hover { filter: brightness(1.25); }
+.passo[data-battito='true']:not([data-passo='0']) { box-shadow: -3px 0 0 -1px rgba(0, 0, 0, 0.45); }
+.passo[data-battito='true']:focus-visible { box-shadow: 0 0 0 2px #111, 0 0 0 6px #111; }
+
+/* Il punto dice l'intensità con la forma oltre che col colore: pieno scuro, acceso con bordo, grande con nucleo. */
+.passo::after {
+  content: ''; position: absolute; top: 0.5rem; left: 50%; translate: -50%; width: 13px; height: 13px;
+  border: 2px solid var(--punto-spento); border-radius: 50%; background: var(--punto-spento);
+}
+.passo[data-intensita='1']::after { background: var(--punto-acceso); box-shadow: 0 0 8px 3px rgba(255, 60, 60, 0.7); }
+.passo[data-intensita='2']::after {
+  width: 23px; height: 23px; background: radial-gradient(#fff 30%, var(--punto-acceso) 36%); box-shadow: 0 0 8px 3px rgba(255, 60, 60, 0.7);
+}
+.riga[data-muta='true'] .passo { filter: grayscale(0.85) brightness(0.75); }
+
+/*
+ * Il passo che suona. A ogni sedicesimo React ridisegna solo la testina, che porta il proprio numero in
+ * data-testina: i tasti della colonna e le spie dei canali si accendono da qui, senza altri render.
+ */
+.testina {
+  /* In un figlio assoluto le righe `auto` arrivano ai bordi della griglia: la colonna la dà il passo. */
+  position: absolute; inset: 0.25rem -0.125rem; z-index: 2; border: 2px solid #fff; border-radius: 6px; pointer-events: none;
+}
+.griglia:has([data-testina='0']) .riga:not([data-muta='true']) .passo[data-passo='0'],
+.griglia:has([data-testina='1']) .riga:not([data-muta='true']) .passo[data-passo='1'],
+.griglia:has([data-testina='2']) .riga:not([data-muta='true']) .passo[data-passo='2'],
+.griglia:has([data-testina='3']) .riga:not([data-muta='true']) .passo[data-passo='3'],
+.griglia:has([data-testina='4']) .riga:not([data-muta='true']) .passo[data-passo='4'],
+.griglia:has([data-testina='5']) .riga:not([data-muta='true']) .passo[data-passo='5'],
+.griglia:has([data-testina='6']) .riga:not([data-muta='true']) .passo[data-passo='6'],
+.griglia:has([data-testina='7']) .riga:not([data-muta='true']) .passo[data-passo='7'],
+.griglia:has([data-testina='8']) .riga:not([data-muta='true']) .passo[data-passo='8'],
+.griglia:has([data-testina='9']) .riga:not([data-muta='true']) .passo[data-passo='9'],
+.griglia:has([data-testina='10']) .riga:not([data-muta='true']) .passo[data-passo='10'],
+.griglia:has([data-testina='11']) .riga:not([data-muta='true']) .passo[data-passo='11'],
+.griglia:has([data-testina='12']) .riga:not([data-muta='true']) .passo[data-passo='12'],
+.griglia:has([data-testina='13']) .riga:not([data-muta='true']) .passo[data-passo='13'],
+.griglia:has([data-testina='14']) .riga:not([data-muta='true']) .passo[data-passo='14'],
+.griglia:has([data-testina='15']) .riga:not([data-muta='true']) .passo[data-passo='15'] {
+  --punto-acceso: var(--punto-suona);
+  filter: brightness(1.2) saturate(1.8);
+}
+.griglia:has([data-testina='0']) .riga:not([data-muta='true']):has([data-passo='0']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='1']) .riga:not([data-muta='true']):has([data-passo='1']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='2']) .riga:not([data-muta='true']):has([data-passo='2']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='3']) .riga:not([data-muta='true']):has([data-passo='3']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='4']) .riga:not([data-muta='true']):has([data-passo='4']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='5']) .riga:not([data-muta='true']):has([data-passo='5']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='6']) .riga:not([data-muta='true']):has([data-passo='6']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='7']) .riga:not([data-muta='true']):has([data-passo='7']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='8']) .riga:not([data-muta='true']):has([data-passo='8']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='9']) .riga:not([data-muta='true']):has([data-passo='9']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='10']) .riga:not([data-muta='true']):has([data-passo='10']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='11']) .riga:not([data-muta='true']):has([data-passo='11']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='12']) .riga:not([data-muta='true']):has([data-passo='12']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='13']) .riga:not([data-muta='true']):has([data-passo='13']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='14']) .riga:not([data-muta='true']):has([data-passo='14']:not([data-intensita='0'])) .spia,
+.griglia:has([data-testina='15']) .riga:not([data-muta='true']):has([data-passo='15']:not([data-intensita='0'])) .spia {
+  background: var(--verde); box-shadow: 0 0 8px 3px rgba(0, 255, 136, 0.6);
+}
+
+.piede { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem; }
+.modelli { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.5rem; }
+.modelli li { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+.modelli button { min-width: 10rem; text-align: left; }
+.onda { display: block; width: 100%; height: 3.75rem; border: 1px solid #333; border-radius: 4px; background: var(--fondo-onda); }
+
+@media (max-width: 40rem) {
+  :root { --cella: 2.5rem; }
+  .macchina { margin: 0 -0.5rem; padding: 1rem 0.75rem; }
+  .scorrevole { scroll-padding-left: 8.5rem; }
+  .griglia { grid-template-columns: 7.5rem repeat(16, var(--cella)); }
+  .comandi { grid-template-columns: 0.875rem 1fr 2rem; padding: 0.125rem 0.375rem; gap: 0 0.375rem; }
+  /* Su schermi stretti il volume scende sotto il nome; sparisce solo la manopola, che lo ripete. */
+  .manopola { display: none; }
+  .comandi input { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .passo::after { transition: background-color 50ms, box-shadow 50ms; }
+}
+
+/*
+ * Contrasto elevato di Windows: il browser sostituisce ogni sfondo con quello del sistema, e tasti e punti
+ * sono fatti di sfondi. Si usano i colori di sistema e si rinuncia alla sostituzione per quei soli elementi.
+ */
+@media (forced-colors: active) {
+  button[aria-disabled='true'] { color: GrayText; border-color: GrayText; }
+  .passo { border: 1px solid ButtonText; }
+  .passo::after { forced-color-adjust: none; border-color: ButtonText; background: ButtonFace; box-shadow: none; }
+  .passo[data-intensita='1']::after, .passo[data-intensita='2']::after { background: ButtonText; box-shadow: none; }
+  .riga[data-muta='true'] .passo::after { border-color: GrayText; }
+  .riga[data-muta='true'] .passo[data-intensita='1']::after, .riga[data-muta='true'] .passo[data-intensita='2']::after { background: GrayText; }
+  .testina { forced-color-adjust: none; border-color: Highlight; }
+  .spia, .manopola { forced-color-adjust: none; }
+  input[type='range'] { forced-color-adjust: none; --bordo-comando: ButtonText; --celeste: Highlight; }
+  :is(.muto, .uscita button)[aria-pressed='true'], :is(.muto, .uscita button)[aria-pressed='true']:hover { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
+
+/* Progetto di riferimento: i comandi del piede. */
+.uscita { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.catena { list-style: none; margin: 0; padding: 0; }
+.catena button { min-width: 2.25rem; }
+.catena [aria-current='true'] { border: 3px double var(--verde); }

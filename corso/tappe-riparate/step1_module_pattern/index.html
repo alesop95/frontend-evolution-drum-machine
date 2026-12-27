@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — Module Pattern (2010–2013)</title>
+
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  DRUM MACHINE — REFACTORING #1: MODULE PATTERN + IIFE                      ║
+║  Epoca: 2010–2013                                                           ║
+║                                                                             ║
+║  Perché si scriveva così:                                                   ║
+║  ─ Non esistevano bundle tool (Webpack nasce nel 2012, si diffonde 2014+)  ║
+║  ─ Non esistevano ES6 modules (standard 2015, supporto browser 2017+)      ║
+║  ─ jQuery era la norma per DOM e Ajax ma si evitava per logica applicativa  ║
+║  ─ Il namespace globale era il problema principale da risolvere             ║
+║  ─ YUI (Yahoo) e Dojo avevano popolarizzato il module pattern nel 2007-09   ║
+║                                                                             ║
+║  Cosa cambia rispetto alla versione vanilla flat:                           ║
+║  1. IIFE (Immediately Invoked Function Expression) isola ogni modulo        ║
+║     in un proprio scope: le variabili non inquinano window                  ║
+║  2. Revealing Module Pattern: ogni modulo espone solo una API pubblica      ║
+║     tramite return {}; tutto il resto è privato per closure                 ║
+║  3. Namespace unico (DrumMachine.*): convenzione per evitare conflitti      ║
+║     in pagine con più librerie (jQuery, Prototype, Mootools coesistevano)   ║
+║  4. Separazione in file logici qui simulata con commenti di sezione         ║
+║     (in produzione: concatenazione manuale o Grunt/Makefile)                ║
+║  5. Configurazione esternalizzata in un oggetto CONFIG separato             ║
+║                                                                             ║
+║  Limiti che il passaggio successivo risolve:                                ║
+║  ─ Dipendenze tra moduli gestite a mano: l'ordine dei <script> è critico   ║
+║  ─ Nessun lazy loading: tutto caricato subito                               ║
+║  ─ Test unitari difficili: i moduli non sono importabili individualmente    ║
+║  ─ Il render() rimane O(n): stessa inefficienza della versione flat         ║
+║  ─ Build step assente: concatenazione manuale per la produzione             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+-->
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <div class="epoch">Refactoring #1 &nbsp;—&nbsp; Module Pattern &nbsp;·&nbsp; 2010–2013</div>
+</header>
+
+<div id="drum-machine">
+  <div id="controls">
+    <div id="controls-left">
+      <button id="mute-btn" title="Toggle mute">&#128266;</button>
+      <button id="play-btn">&#9654; Play</button>
+      <span class="ctrl-label">BPM</span>
+      <input type="range" id="bpm-range" min="60" max="200" step="1" value="120">
+      <span id="bpm-val">120</span>
+    </div>
+    <span id="step-display">step —</span>
+  </div>
+
+  <div id="tunes"></div>
+  <div id="bar"></div>
+
+  <div id="osc-wrap">
+    <span class="osc-label">Oscilloscope</span>
+    <canvas id="oscilloscope"></canvas>
+  </div>
+
+  <div id="status">
+    <span><span class="status-led" id="audio-led"></span>Web Audio API</span>
+    <span id="status-msg">Click play to start</span>
+    <span>Module Pattern &nbsp;·&nbsp; Vanilla JS &nbsp;·&nbsp; No framework</span>
+  </div>
+</div>
+
+<div id="info-panel">
+  <div class="info-title">Architettura — Module Pattern (IIFE + Revealing Module)</div>
+  Il codice è organizzato in quattro moduli IIFE separati, ciascuno esposto sotto il namespace
+  <code>DrumMachine</code>. <code>DrumMachine.Config</code> centralizza le costanti.
+  <code>DrumMachine.Model</code> espone solo i metodi di accesso allo stato, non le variabili dirette.
+  <code>DrumMachine.Audio</code> incapsula l'intero grafo Web Audio senza esporre i nodi interni.
+  <code>DrumMachine.UI</code> gestisce DOM, render e controller.
+  Clicca su un'etichetta strumento per cambiare il tipo di suono del canale.
+</div>
+
+<!--
+  ═══════════════════════════════════════════════════════════════════════════════
+  JAVASCRIPT — organizzato con il Module Pattern (2010-2013)
+
+  In un progetto reale dell'epoca questi sarebbero 4 file separati:
+    config.js
+    model.js
+    audio.js
+    ui.js
+  concatenati con Grunt, Makefile o a mano per il deploy.
+
+  L'ordine degli script è critico: Config prima di tutto,
+  Model dopo Config, Audio dopo Config, UI per ultima.
+  ═══════════════════════════════════════════════════════════════════════════════
+-->
+<script src="script.js"></script>
+</body>
+</html>

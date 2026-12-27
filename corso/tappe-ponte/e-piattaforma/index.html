@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine - Web Platform 2026</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="aggiunte.css">
+
+<!-- Un nome per la cartella del codice. package.json ripete la stessa regola per Node e per tsc. -->
+<script type="importmap">
+{ "imports": { "#macchina/": "./js/" } }
+</script>
+<!-- L'intero grafo, dichiarato: senza queste righe ogni livello si scopre leggendo il precedente. -->
+<link rel="modulepreload" href="js/avvio.js">
+<link rel="modulepreload" href="js/elemento.js">
+<link rel="modulepreload" href="js/stato.js">
+<link rel="modulepreload" href="js/motore.js">
+<link rel="modulepreload" href="js/oscilloscopio.js">
+<link rel="modulepreload" href="js/pianificatore.js">
+<link rel="modulepreload" href="js/sintesi.js">
+<script type="module" src="js/avvio.js"></script>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <p>ACTM Course - Web Platform 2026 &nbsp;|&nbsp; HTML · CSS · JavaScript</p>
+</header>
+
+<div id="avviso" lang="it" role="alert" hidden>
+  <p>Questa pagina va aperta da un indirizzo http: da file:// il browser rifiuta i moduli JavaScript.</p>
+  <p>Nella cartella <code>corso/tappe-ponte/e-piattaforma</code> esegui <code>node servi.mjs</code>, poi apri <code>http://localhost:5315</code>.</p>
+</div>
+<noscript><p lang="it">La drum machine ha bisogno di JavaScript.</p></noscript>
+<!-- Script classico: è l'unico che da file:// viene eseguito. -->
+<script>if (location.protocol === 'file:') document.querySelector('#avviso').hidden = false;</script>
+
+<!-- La struttura fissa sta qui, nel light DOM: si vede prima del codice e la raggiunge style.css. -->
+<main>
+<drum-machine id="drum-machine">
+  <div id="controls">
+    <div id="controls-left">
+      <button type="button" id="icon" title="Toggle mute" aria-label="Mute" aria-pressed="false">🔊</button>
+      <button type="button" id="play-stop">▶ PLAY</button>
+      <span class="control-label" id="bpm-label">BPM</span>
+      <input type="range" id="bpm-range" aria-labelledby="bpm-label" min="60" max="200" step="1" value="120">
+      <span id="bpm-display">120</span>
+    </div>
+    <span id="step-display">STEP —</span>
+  </div>
+
+  <div id="tunes" role="group" aria-label="Channels"></div>
+  <div id="bar" role="group" aria-label="Steps"></div>
+
+  <div id="oscilloscope-container">
+    <span class="canvas-label">Oscilloscope</span>
+    <canvas id="oscilloscope" aria-hidden="true"></canvas>
+  </div>
+
+  <div id="status-bar">
+    <span><span class="status-dot" id="audio-dot"></span>Web Audio API</span>
+    <span id="status-text">Click PLAY to start</span>
+    <span>ACTM · Web Platform · No build</span>
+  </div>
+</drum-machine>
+</main>
+
+</body>
+</html>

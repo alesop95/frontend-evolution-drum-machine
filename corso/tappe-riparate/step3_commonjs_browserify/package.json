@@ -1,0 +1,21 @@
+{
+  "name": "drum-machine-commonjs",
+  "version": "1.0.0",
+  "description": "Drum machine — Step 3: CommonJS + Browserify (2013-2015)",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "browserify src/index.js -o dist/bundle.js",
+    "watch": "watchify src/index.js -o dist/bundle.js -v",
+    "test": "node test/model.test.js"
+  },
+  "devDependencies": {
+    "browserify": "^17.0.1",
+    "watchify": "^4.0.0"
+  },
+  "notes": [
+    "Questo è il primo step in cui il progetto ha un package.json.",
+    "Le dipendenze di sviluppo (browserify, watchify) non vanno nel bundle.",
+    "Per generare dist/bundle.js: npm install && npm run build",
+    "Il bundle già compilato è incluso nello zip per aprire index.html direttamente."
+  ]
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — React CSR (2016–2019)</title>
+<!--
+  ARCHITETTURA CSR (Client-Side Rendering):
+
+  Questo file HTML è una shell vuota. Contiene un solo <div id="root">
+  completamente vuoto. Il browser scarica questo file, poi scarica il
+  bundle JavaScript, poi React costruisce l'intera UI nel browser.
+
+  Conseguenze architetturali:
+  1. First Contentful Paint ritardato: l'utente vede una pagina
+     bianca finché JavaScript non ha finito di scaricare ed eseguire.
+  2. SEO degradato: i crawler che non eseguono JavaScript vedono
+     pagina vuota (o quasi).
+  3. Bundle size critico: tutto il codice React + applicazione
+     deve essere scaricato prima che l'utente veda qualcosa.
+
+  Questi sono esattamente i limiti che SSR (Step 6) risolve.
+
+  Per eseguire:
+    npm install
+    npm run dev      → http://localhost:5173 con HMR istantaneo
+    npm run build    → dist/ pronto per il deploy
+-->
+  <script type="module" crossorigin src="./assets/index-Bhd0lryu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oIwEaMnJ.css">
+</head>
+<body>
+  <!--
+    Il div#root è l'unico elemento HTML che esiste prima
+    che JavaScript giri. ReactDOM.createRoot(root).render(<App/>)
+    sostituisce questo div con l'intera applicazione.
+  -->
+  <div id="root"></div>
+</body>
+</html>

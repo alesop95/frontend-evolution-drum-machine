@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine — CommonJS + Browserify (2013–2015)</title>
+<!--
+  L'HTML è ridotto al minimo indispensabile.
+  Non ci sono più tag <script> multipli né data-main.
+  Un solo file: bundle.js, prodotto da Browserify come build step.
+
+  Il build step è la novità architetturale di questa era:
+  il codice sorgente (src/) non viene mai servito direttamente
+  al browser. Browserify legge src/index.js, segue tutti i
+  require(), e produce un singolo dist/bundle.js che contiene
+  tutti i moduli concatenati nell'ordine corretto.
+
+  Per rigenerare il bundle dopo modifiche al sorgente:
+    npm install
+    npm run build        (oppure: browserify src/index.js -o dist/bundle.js)
+    npm run watch        (modalità sviluppo con watchify)
+
+  Il file dist/bundle.js incluso nello zip è già compilato
+  e funziona aprendo index.html direttamente nel browser.
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <div class="epoch">Refactoring #3 &nbsp;—&nbsp; CommonJS + Browserify &nbsp;·&nbsp; 2013–2015</div>
+</header>
+
+<div id="drum-machine">
+  <div id="controls">
+    <div id="controls-left">
+      <button id="mute-btn" title="Toggle mute">&#128266;</button>
+      <button id="play-btn">&#9654; Play</button>
+      <span class="ctrl-label">BPM</span>
+      <input type="range" id="bpm-range" min="60" max="200" step="1" value="120">
+      <span id="bpm-val">120</span>
+    </div>
+    <span id="step-display">step —</span>
+  </div>
+  <div id="tunes"></div>
+  <div id="bar"></div>
+  <div id="osc-wrap">
+    <span class="osc-label">Oscilloscope</span>
+    <canvas id="oscilloscope"></canvas>
+  </div>
+  <div id="status">
+    <span><span class="status-led" id="audio-led"></span>Web Audio API</span>
+    <span id="status-msg">Click play to start</span>
+    <span>CommonJS · Browserify · No framework</span>
+  </div>
+</div>
+
+<div id="info-panel">
+  <div class="info-title">Architettura — CommonJS + Browserify (2013–2015)</div>
+  I moduli usano la sintassi CommonJS: <code>require('./modules/model')</code> e
+  <code>module.exports = {...}</code>. Browserify legge <code>src/index.js</code>,
+  segue ricorsivamente tutti i <code>require()</code>, e produce
+  <code>dist/bundle.js</code> — un singolo file con tutti i moduli nell'ordine corretto.
+  La stessa sintassi funziona in Node.js senza modifiche: i moduli sono
+  testabili fuori dal browser con <code>npm test</code>.
+</div>
+
+<!-- Un solo script tag. Il bundle contiene tutto. -->
+<script src="dist/bundle.js"></script>
+</body>
+</html>

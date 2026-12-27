@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Drum Machines — ACTM Course</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="aggiunte.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Two Drum Machines</h1>
+  <p>ACTM Course — One plugin, two instances</p>
+</header>
+
+<!-- Nessun id: questo blocco viene clonato da js/due-macchine.js. -->
+<div class="drum-machine">
+
+  <div class="controls">
+    <div class="controls-left">
+      <span class="icon js-muto" title="Toggle mute">🔊</span>
+      <button class="play-stop js-marcia">▶ PLAY</button>
+      <span class="control-label">BPM</span>
+      <input type="range" class="bpm-range js-tempo" min="60" max="200" step="1" value="120">
+      <span class="bpm-display js-tempo-testo">120</span>
+    </div>
+    <span class="step-display js-passo">STEP —</span>
+  </div>
+
+  <div class="tunes js-canali"></div>
+  <div class="bar js-tasti"></div>
+
+  <div class="oscilloscope-container">
+    <span class="canvas-label">Oscilloscope</span>
+    <canvas class="oscilloscope js-onda"></canvas>
+  </div>
+
+  <div class="status-bar">
+    <span><span class="status-dot js-spia"></span>Web Audio API</span>
+    <span class="js-stato">Click PLAY to start</span>
+    <span>ACTM · jQuery · Plugin</span>
+  </div>
+
+</div>
+
+<script src="librerie/jquery-4.1.0.min.js"></script>
+<script src="js/jquery.drummachine.js"></script>
+<script src="js/due-macchine.js"></script>
+</body>
+</html>

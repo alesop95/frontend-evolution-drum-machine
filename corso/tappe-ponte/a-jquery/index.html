@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Drum Machine — ACTM Course</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Drum Machine</h1>
+  <p>ACTM Course — Classic Frontend &nbsp;|&nbsp; HTML · CSS · JavaScript</p>
+</header>
+
+<!-- Gli id servono al foglio di stile. Il plugin cerca le classi js-*, perché un id
+     vale per una sola macchina nella pagina: vedi due-macchine.html. -->
+<div id="drum-machine">
+
+  <div id="controls">
+    <div id="controls-left">
+      <span id="icon" class="js-muto" title="Toggle mute">🔊</span>
+      <button id="play-stop" class="js-marcia">▶ PLAY</button>
+      <span class="control-label">BPM</span>
+      <input type="range" id="bpm-range" class="js-tempo" min="60" max="200" step="1" value="120">
+      <span id="bpm-display" class="js-tempo-testo">120</span>
+    </div>
+    <span id="step-display" class="js-passo">STEP —</span>
+  </div>
+
+  <div id="tunes" class="js-canali"></div>
+  <div id="bar" class="js-tasti"></div>
+
+  <div id="oscilloscope-container">
+    <span class="canvas-label">Oscilloscope</span>
+    <canvas id="oscilloscope" class="js-onda"></canvas>
+  </div>
+
+  <div id="status-bar">
+    <span><span class="status-dot js-spia" id="audio-dot"></span>Web Audio API</span>
+    <span id="status-text" class="js-stato">Click PLAY to start</span>
+    <span>ACTM · jQuery · Plugin</span>
+  </div>
+
+</div>
+
+<!-- L'ordine conta: il plugin si aggancia a un jQuery che deve già esistere. -->
+<script src="librerie/jquery-4.1.0.min.js"></script>
+<script src="js/jquery.drummachine.js"></script>
+<script src="js/avvio.js"></script>
+</body>
+</html>

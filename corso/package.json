@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alesop95/frontend-evolution-drum-machine.git"
+  },
   "scripts": {
     "avvia": "node strumenti/avvia.mjs",
     "costruisci": "node strumenti/costruisci.mjs",

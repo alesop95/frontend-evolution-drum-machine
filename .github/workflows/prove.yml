@@ -1,0 +1,74 @@
+name: Prove
+
+# Le stesse prove che si lanciano in locale, su una macchina pulita: un file dimenticato fuori dal
+# commit o un nome con le maiuscole sbagliate qui si vede, su Windows no.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  corso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Ogni azione è fissata al commit: un'etichetta può essere spostata, un commit no.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: corso
+      - name: Moduli, estratti di codice e collegamenti
+        run: npm run controlla
+        working-directory: corso
+      - name: Laboratori, con e senza soluzione
+        run: npm run prove
+        working-directory: corso
+      - name: Costruzione del sito
+        run: npm run costruisci
+        working-directory: corso
+      - name: Ponti senza dipendenze
+        run: |
+          (cd a-jquery && node --test prova.test.mjs)
+          (cd b-backbone && node --test prova.test.mjs)
+          (cd e-piattaforma && node --test prova.test.mjs)
+        working-directory: corso/tappe-ponte
+
+  applicazioni:
+    name: ${{ matrix.cartella }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cartella: step9_react_vite_ts
+            comando: npm run prove && npm run build
+          - cartella: step10_fullstack
+            comando: npm run prove && npm run build
+          - cartella: corso/progetto-riferimento
+            comando: npm run prove && npm run build
+          - cartella: corso/progetto-next
+            comando: npm run prove && npm run build
+          - cartella: corso/tappe-ponte/c-redux
+            comando: npm run prova && npm run build
+          - cartella: corso/tappe-ponte/d-segnali
+            comando: npm run prove && npm run build
+    defaults:
+      run:
+        working-directory: ${{ matrix.cartella }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: ${{ matrix.comando }}

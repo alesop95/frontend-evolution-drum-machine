@@ -1,0 +1,65 @@
+# Strumenti e note di lavoro personali: restano sulla macchina. Di .claude serve solo il nome dello stile del sito.
+/.claude/*
+!/.claude/craft-stile.json
+/.agents/
+/.codex/
+/.githooks/
+/tools/
+/AGENTS.md
+/CLAUDE.md
+/.guardia-pubblicazione.json
+
+# Livello privato e verboso
+_notes/
+
+# Vista Obsidian del progetto, con qualunque nome, e stato personale di Obsidian ovunque
+_vault*/
+**/.obsidian/workspace*.json
+
+# Override personali e permessi personali
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Segreti e materiale di credenziale: mai committati
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Estratti temporanei di documenti voluminosi e raccolte altrui
+_notes/.tmp-doc-*/
+.tmp-doc-*/
+.tmp-skills/
+
+# Documenti Word grezzi (binari)
+*.docx
+
+# Ambiente materializzato: si versiona il manifesto, si ignora il derivato
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# --- Specifico del progetto ---
+
+# Il sito si ricostruisce con `npm run costruisci`; può contenere un design system privato.
+corso/sito/
+
+# Uscite di build. Restano tracciate quelle che la vetrina serve così come sono:
+# step9_react_vite_ts/dist, tappe-ponte/*/dist, tappe-riparate/*/dist, vetrina/.
+.next/
+corso/progetto-riferimento/dist/
+step10_fullstack/dist/
+
+# Database locale della tappa 10
+step10_fullstack/dati/
+*.sqlite*
+
+# Appunti e collegamenti personali
+*.lnk
+*.url
+METTI INSIEME*
+
+# Proposte di fusione: si leggono e si cancellano, mai versionate.
+*.conflitto

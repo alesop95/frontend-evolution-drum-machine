@@ -1,0 +1,31 @@
+/*
+  base.css - aspetto neutro delle pagine del corso, per chi clona il repository.
+  Se .claude/craft-stile.json nomina un design system installato in ~/.design-systems,
+  strumenti/costruisci.mjs usa quello al posto di questo foglio. I nomi dei token sono gli stessi.
+*/
+:root {
+  --pts-navy: #1a1a1a;
+  --pts-scuro: #262626;
+  --pts-medio: #595959;
+  --pts-accento: #0b57a4;
+  --pts-filetto: #a6a6a6;
+  --pts-fondo-tenue: #f5f5f5;
+  --pts-carta: #ffffff;
+  --pts-font-titoli: system-ui, sans-serif;
+  --pts-font-testo: system-ui, sans-serif;
+  --pts-font-codice: ui-monospace, Consolas, monospace;
+}
+body { margin: 0; background: var(--pts-carta); color: var(--pts-scuro); font-family: var(--pts-font-testo); }
+h1, h2, h3, h4 { font-family: var(--pts-font-titoli); color: var(--pts-navy); line-height: 1.2; }
+h2 { border-bottom: 1px solid var(--pts-filetto); }
+small, figcaption, .nota { color: var(--pts-medio); }
+a { color: var(--pts-accento); }
+code, pre, kbd { font-family: var(--pts-font-codice); }
+pre { background: var(--pts-fondo-tenue); border-left: 3px solid var(--pts-filetto); overflow-x: auto; }
+:not(pre) > code { background: var(--pts-fondo-tenue); padding: 0 .3em; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; background: var(--pts-fondo-tenue); border-bottom: 1px solid var(--pts-filetto); }
+td { border-bottom: 1px solid #ddd; vertical-align: top; }
+blockquote { border-left: 3px solid var(--pts-accento); color: var(--pts-medio); }
+hr { border: 0; border-top: 1px solid var(--pts-filetto); }
+img, svg { max-width: 100%; }

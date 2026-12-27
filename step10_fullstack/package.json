@@ -1,0 +1,35 @@
+{
+  "name": "drum-machine-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drum machine - Tappa 10: client, API e database con uno schema condiviso (2026)",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev:server": "node --watch server/avvio.ts",
+    "dev:client": "vite",
+    "tipi": "tsc --noEmit",
+    "prove:client": "vitest run",
+    "prove:server": "node --test \"server/prove/*.test.ts\"",
+    "prove": "npm run prove:server && npm run prove:client",
+    "build": "tsc --noEmit && vite build",
+    "avvia": "node server/avvio.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
